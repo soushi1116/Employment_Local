@@ -36,6 +36,7 @@ std::shared_ptr<GameObject> CharacterManager::CreateCharacter(bool isPlayer, boo
 	// GameObjectê∂ê¨
 	auto obj = std::make_shared<GameObject>();
 	obj->AddTag(TAG_CHARACTER);
+	obj->SetDrawShadow(true);
 
 	int index = static_cast<int>(m_Characters.size());
 

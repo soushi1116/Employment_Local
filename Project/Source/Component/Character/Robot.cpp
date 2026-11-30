@@ -19,6 +19,8 @@ constexpr float SKILL_SE_PLAY_TIME = 10.0f;
 constexpr float BEAM_THROW_TIME = 35.0f;
 constexpr int BEAM_DAMAGE_OFFSET = 2;
 
+constexpr int SKILL_HP_HEAL = 100;
+
 Robot::Robot(GameObject* owner) 
 	: CharacterMove (owner)
 , m_ThrowFlg (false)
@@ -28,6 +30,33 @@ Robot::Robot(GameObject* owner)
 Robot::~Robot()
 {
 
+}
+
+void Robot::Step()
+{
+	CharacterMove::Step();
+
+	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+
+	if (!sharedPtrs.isSafety) return;
+
+	auto characterAI = m_Owner->GetComponent<CharacterAI>();
+	if (!characterAI) return;
+
+	if (sharedPtrs.parameterShared->GetSkillPoint() >= SKILL_AND_SUPER_ATTACK_POINT_SPEND)
+	{
+		int currentDamage = sharedPtrs.parameterShared->GetMaxHp() - sharedPtrs.parameterShared->GetHp();
+
+		if (currentDamage >= SKILL_HP_HEAL)
+		{
+			characterAI->SetSkillFlg(true);
+		}
+	}
+
+	if (sharedPtrs.parameterShared->GetSuperAttackPoint() >= SKILL_AND_SUPER_ATTACK_POINT_SPEND)
+	{
+		characterAI->SetSuperAttackFlg(true);
+	}
 }
 
 void Robot::Update()
@@ -116,7 +145,7 @@ void Robot::Skill()
 {
 	CharacterMove::Skill();
 
-	HPHeal(30);
+	HPHeal(SKILL_HP_HEAL);
 }
 
 void Robot::SuperAttack()

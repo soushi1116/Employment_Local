@@ -122,6 +122,7 @@ void Mission::Step()
 		}
 	}
 
+	// ミッション失敗時・ボスの必殺技ゲージが溜まる
 	if (m_IsOverTime)
 	{
 		auto bossObj = CharacterManager::GetInstance()->GetBoss();

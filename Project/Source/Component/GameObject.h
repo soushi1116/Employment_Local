@@ -72,6 +72,9 @@ public:
 	bool IsActive() const { return m_Active; }
 	void SetActive(bool active) { m_Active = active; }
 
+	bool IsDrawShadow() const{ return m_DrawShadow; }
+	void SetDrawShadow(bool drawShadow) { m_DrawShadow = drawShadow; }
+
 private:
 	std::vector<std::shared_ptr<Component>> m_Components;
 	std::string m_ObjName;
@@ -81,6 +84,7 @@ private:
 	VECTOR m_Scale;
 
 	bool m_Active;
+	bool m_DrawShadow;
 };
 
 #include "AllComponents.h"

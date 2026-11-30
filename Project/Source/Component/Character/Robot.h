@@ -11,6 +11,7 @@ public:
 	~Robot();
 
 public:
+	void Step() override;
 	void Update() override;
 
 public:

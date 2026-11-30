@@ -106,10 +106,19 @@ void SceneBase::Draw()
 
 	for (auto& go : m_GameObjects)
 	{
+		if (!go->IsDrawShadow()) continue;
+
 		go->Draw();
 	}
 
 	shadowMap->EndAppearsShadowMap();
+
+	for (auto& go : m_GameObjects)
+	{
+		if (go->IsDrawShadow()) continue;
+
+		go->Draw();
+	}
 }
 
 void SceneBase::Fin()

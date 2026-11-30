@@ -16,6 +16,8 @@ constexpr float MISSION_ICON_SIZE_OFFSET = 0.5f;
 
 constexpr float MISSION_POS_Y_INTERVAL = 100.0f;
 
+constexpr int MISSION_LIFE_TIME = 45;
+
 constexpr int MISSION_NUM_MAX = 4;
 
 class GameObject;

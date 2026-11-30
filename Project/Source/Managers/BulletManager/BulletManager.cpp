@@ -64,6 +64,7 @@ void BulletManager::Fin()
 std::shared_ptr<GameObject> BulletManager::CreateBullet(BulletType type, VECTOR pos, float dirAngleY, int index, int damage)
 {
 	auto bulletObj = std::make_shared<GameObject>();
+	bulletObj->SetDrawShadow(true);
 
 	std::shared_ptr<Physics3D> bulletPhysics = bulletObj->AddComponent<Physics3D>();
 	std::shared_ptr<Bullet> bullet = bulletObj->AddComponent<Bullet>();

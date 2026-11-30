@@ -16,6 +16,8 @@ CharacterAI::CharacterAI(GameObject* owner)
 	, m_PrevMoveType(AI_MOVE_NONE)
 	, m_ActiveNodePos(MyMath::VecZero())
 	, m_SearchNode(false)
+	, m_SkillFlg(false)
+	, m_SuperAttackFlg(false)
 {
 	for (int i = 0; i < AI_MOVE_MAX; i++)
 	{
@@ -76,34 +78,44 @@ void CharacterAI::Step()
 
 	//printfDx("%d\n", sharedPtrs.parameterShared->GetSuperAttackPoint());
 
-	if (ray.HitNum > 0)
-	{
-		m_MoveType = AI_MOVE_AVOID_OBSTACLE;
+	bool anyAction = false;
 
-		// 回避モードに入ったフレームはノード探索
-		if (m_PrevMoveType != AI_MOVE_AVOID_OBSTACLE)
+	
+	if (sharedPtrs.parameterShared->ActionAble())
+	{
+		if (m_SkillFlg) 
 		{
-			m_SearchNode = true;
+			m_MoveType = AI_MOVE_SKILL;
+			anyAction = true;
 		}
-	}
-	else if (sharedPtrs.parameterShared->GetSkillPoint() >= SKILL_AND_SUPER_ATTACK_POINT_MAX && sharedPtrs.parameterShared->ActionAble())
-	{
-		m_MoveType = AI_MOVE_SKILL;
-	}
-	else if (sharedPtrs.parameterShared->GetSuperAttackPoint() >= SKILL_AND_SUPER_ATTACK_POINT_MAX && sharedPtrs.parameterShared->ActionAble())
-	{
-		if (distance < sharedPtrs.parameterShared->GetSuperAttackRange())
+		else if (distance < sharedPtrs.parameterShared->GetSuperAttackRange() && m_SuperAttackFlg)
 		{
 			m_MoveType = AI_MOVE_SUPER_ATTACK;
+			anyAction = true;
+		}
+		else if (distance < sharedPtrs.parameterShared->GetAttackRange())
+		{
+			m_MoveType = AI_MOVE_ATTACK;
+			anyAction = true;
 		}
 	}
-	else if (distance < sharedPtrs.parameterShared->GetAttackRange() && sharedPtrs.parameterShared->ActionAble())
+
+	if (!anyAction)
 	{
-		m_MoveType = AI_MOVE_ATTACK;
-	}
-	else
-	{
-		m_MoveType = AI_MOVE_TRACK;
+		if (ray.HitNum > 0)
+		{
+			m_MoveType = AI_MOVE_AVOID_OBSTACLE;
+
+			// 回避モードに入ったフレームはノード探索
+			if (m_PrevMoveType != AI_MOVE_AVOID_OBSTACLE)
+			{
+				m_SearchNode = true;
+			}
+		}
+		else
+		{
+			m_MoveType = AI_MOVE_TRACK;
+		}
 	}
 }
 
@@ -247,6 +259,8 @@ void CharacterAI::Skill()
 	if (!sharedPtrs.isSafety) return;
 
 	sharedPtrs.inputShared->TriggerButton(TRIGGER_SKILL);
+
+	m_SkillFlg = false;
 }
 
 /// <summary>
@@ -254,7 +268,13 @@ void CharacterAI::Skill()
 /// </summary>
 void CharacterAI::SuperAttack()
 {
+	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
 
+	if (!sharedPtrs.isSafety) return;
+
+	sharedPtrs.inputShared->TriggerButton(TRIGGER_SUPER_ATTACK);
+
+	m_SuperAttackFlg = false;
 }
 
 /// <summary>

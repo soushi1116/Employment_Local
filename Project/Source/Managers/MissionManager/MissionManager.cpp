@@ -108,7 +108,7 @@ std::vector<std::shared_ptr<GameObject>> MissionManager::CreateMission()
 	missionCmp->SetRewardType(rewardType);
 
 	auto missionTimer = mission->AddComponent<Timer>();
-	missionTimer->CountStart(15);
+	missionTimer->CountStart(MISSION_LIFE_TIME);
 
 	missionObjs.push_back(mission);
 

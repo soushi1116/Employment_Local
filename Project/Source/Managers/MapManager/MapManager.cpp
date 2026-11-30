@@ -22,14 +22,15 @@ MapManager::~MapManager()
 
 std::shared_ptr<GameObject> MapManager::CreateMap(MapType type)
 {
-	auto map = std::make_shared<GameObject>();
-	map->AddTag(TAG_STAGE);
+	auto mapObj = std::make_shared<GameObject>();
+	mapObj->AddTag(TAG_STAGE);
+	mapObj->SetDrawShadow(true);
 
-	auto newPhysics = map->AddComponent<Physics3D>();
+	auto newPhysics = mapObj->AddComponent<Physics3D>();
 	newPhysics->SetPos(MyMath::VecY(-10.0f));
-	auto collision = map->AddComponent<MeshCollision>();
+	auto collision = mapObj->AddComponent<MeshCollision>();
 	newPhysics->SetCollision(collision);
-	auto mapNode = map->AddComponent<MapNode>();
+	auto mapNode = mapObj->AddComponent<MapNode>();
 	std::vector<VECTOR> nodeData;
 
 	newPhysics->SetUseGravity(false);
@@ -37,17 +38,17 @@ std::shared_ptr<GameObject> MapManager::CreateMap(MapType type)
 	switch (type)
 	{
 	case MAP_TEST:
-		map->AddComponent<ModelRenderer>("Data/Map/Test/TestStage.x");
+		mapObj->AddComponent<ModelRenderer>("Data/Map/Test/TestStage.x");
 		collision->SetCollisionHandle("Data/Map/Test/TestStageCollision.x");
 		break;
 	case MAP_FACTORY:
-		map->AddComponent<ModelRenderer>("Data/Map/Factory/Factory.x");
+		mapObj->AddComponent<ModelRenderer>("Data/Map/Factory/Factory.x");
 		collision->SetCollisionHandle("Data/Map/Factory/FactoryCollision.x");
 		nodeData = LoadNodeData("Data/Parameters/FactoryNodePos.csv");
 		GimmickManager::GetInstance()->CreateGimmick(MAP_FACTORY);
 		break;
 	case MAP_FOREST:
-		map->AddComponent<ModelRenderer>("Data/Map/Forest/Forest.x");
+		mapObj->AddComponent<ModelRenderer>("Data/Map/Forest/Forest.x");
 		collision->SetCollisionHandle("Data/Map/Forest/ForestCollision.x");
 		break;
 	case MAP_TYPE_MAX:
@@ -64,11 +65,11 @@ std::shared_ptr<GameObject> MapManager::CreateMap(MapType type)
 	}
 
 	SceneBase* scene = SceneManager::GetInstance()->GetNowScene();
-	scene->Instantiate(map);
+	scene->Instantiate(mapObj);
 
-	m_CurrentMap = map;
+	m_CurrentMap = mapObj;
 
-	return map;
+	return mapObj;
 }
 
 /// <summary>

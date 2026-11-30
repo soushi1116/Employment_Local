@@ -12,4 +12,9 @@ public:
 
 	void Draw() override;
 
+public:
+	BoxCollData GetBoxCollData() const { return m_BoxCollData; }
+
+private:
+		BoxCollData m_BoxCollData;
 };

@@ -12,10 +12,10 @@ public:
 
 	void Draw() override;
 
-	float GetRadius() const { return m_Radius; }
+	SphereCollData GetSphereCollData() const { return m_SphereCollData; }
 
 private:
-	float m_Radius;
+	SphereCollData m_SphereCollData;
 
 };
 

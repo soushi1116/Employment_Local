@@ -84,6 +84,10 @@ public:
 		{
 			m_SkillPoint = SKILL_AND_SUPER_ATTACK_POINT_MAX;
 		}
+		else if (m_SkillPoint < 0)
+		{
+			m_SkillPoint = 0;
+		}
 	}
 
 	void AddSuperAttackPoint(int point) 
@@ -93,6 +97,10 @@ public:
 		if (m_SuperAttackPoint > SKILL_AND_SUPER_ATTACK_POINT_MAX)
 		{
 			m_SuperAttackPoint = SKILL_AND_SUPER_ATTACK_POINT_MAX;
+		}
+		else if (m_SuperAttackPoint < 0)
+		{
+			m_SuperAttackPoint = 0;
 		}
 	}
 

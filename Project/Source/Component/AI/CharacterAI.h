@@ -22,6 +22,9 @@ public:
 public:
 	void SetMoveType(AIMoveType type) { m_MoveType = type; }
 
+	void SetSkillFlg(bool flg) { m_SkillFlg = flg; }
+	void SetSuperAttackFlg(bool flg) { m_SuperAttackFlg = flg; }
+
 	void Track();
 	void AvoidObstacle();
 	void Attack();
@@ -67,6 +70,9 @@ private:
 
 	// Ÿ‚Ìƒm[ƒh‚ğ’T‚·
 	bool m_SearchNode;
+
+	bool m_SkillFlg;
+	bool m_SuperAttackFlg;
 
 	void (CharacterAI::* m_StateFunc[AI_MOVE_MAX])(void);
 };

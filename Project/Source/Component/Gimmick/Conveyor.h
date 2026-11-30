@@ -6,6 +6,8 @@
 
 class GameObject;
 
+constexpr float CONVEYOR_MOVE_SPEED = 0.5f;
+
 class Conveyor : public GimmickBase
 {
 public:
@@ -19,6 +21,8 @@ public:
 public:
 	void SetLength(float length) { m_Length = length; }
 	void SetDirection(VECTOR dir) { m_Direction = dir; }
+
+	VECTOR GetDirection() const { return m_Direction; }
 
 private:
 	VECTOR m_Direction;

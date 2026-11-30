@@ -7,7 +7,7 @@
 
 DamageCollision::DamageCollision(GameObject* owner)
 	: CollisionBase(owner)
-	, m_Radius(0.0f)
+	, m_SphereCollData {MyMath::VecZero(), 0.0f}
 	, m_Active(false)
 	, m_IsBoss(false)
 	, m_Damage(0)
@@ -25,12 +25,12 @@ void DamageCollision::Draw()
 {
 	if (!m_Active) return;
 
+	m_SphereCollData.pos = m_Pos;
+
+	m_SphereCollData.pos = VAdd(m_SphereCollData.pos, m_PosOffset);
+
 #ifdef _DEBUG
-	VECTOR collPos = m_Pos;
-
-	collPos = VAdd(collPos, m_PosOffset);
-
-	DrawSphere3D(collPos, m_Radius, 16, COLOR_RED, COLOR_RED, false);
+	DrawSphere3D(m_SphereCollData.pos, m_SphereCollData.radius, 16, COLOR_RED, COLOR_RED, false);
 #endif
 
 }

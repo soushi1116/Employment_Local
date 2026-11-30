@@ -107,11 +107,6 @@ void Physics3D::SetCollision(std::weak_ptr<CollisionBase> collision)
 void Physics3D::AddMove(VECTOR move)
 {
 	m_MoveInfo.m_Move = VAdd(m_MoveInfo.m_Move, move);
-
-	if (m_Owner->CompareTag(TAG_ARROW))
-	{
-		int dummy = 0; // ★ここにブレークポイントを置く
-	}
 }
 
 void Physics3D::AddRot(float rot)

@@ -4,7 +4,6 @@
 #include "../../Scene/SceneManager.h"
 
 constexpr float ARROW_OBJ_INTERVAL = 50.0f;
-constexpr float CONVEYOR_MOVE_SPEED = 0.5f;
 
 Conveyor::Conveyor(GameObject* owner)
 	: GimmickBase(owner)

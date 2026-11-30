@@ -20,6 +20,18 @@ public:
 	VECTOR GetSize() const { return m_Size; }
 	VECTOR GetPosOffset() const { return m_PosOffset; }
 
+	struct BoxCollData
+	{
+		VECTOR minPos;
+		VECTOR maxPos;
+	};
+
+	struct SphereCollData
+	{
+		VECTOR pos;
+		float radius;
+	};
+
 protected:
 	VECTOR m_Pos;
 	VECTOR m_PosOffset;

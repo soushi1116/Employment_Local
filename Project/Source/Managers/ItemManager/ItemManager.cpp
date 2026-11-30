@@ -67,6 +67,7 @@ std::shared_ptr<GameObject> ItemManager::CreateItem(ItemType type)
 {
 	auto itemObj = std::make_shared<GameObject>();
 	itemObj->AddTag(TAG_ITEM);
+	itemObj->SetDrawShadow(true);
 
 	auto newPhysics = itemObj->AddComponent<Physics3D>();
 
@@ -75,7 +76,7 @@ std::shared_ptr<GameObject> ItemManager::CreateItem(ItemType type)
 	spanwPos.z = (float)(GetRand(ITEM_SPAWN_AREA_RANGE) - ITEM_SPAWN_AREA_RANGE / 2);
 
 	newPhysics->SetPos(spanwPos);
-	newPhysics->SetScale(MyMath::VecSame(0.5f));
+	newPhysics->SetScale(MyMath::VecSame(5.0f));
 	auto collision = itemObj->AddComponent<SphereCollision>();
 	newPhysics->SetCollision(collision);
 

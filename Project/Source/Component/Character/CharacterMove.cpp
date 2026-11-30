@@ -113,7 +113,7 @@ void CharacterMove::Step()
 
 		if (sharedPtrs.inputShared->IsTriggerBattle(TRIGGER_SKILL))
 		{
-			if (sharedPtrs.parameterShared->GetSkillPoint() >= SKILL_AND_SUPER_ATTACK_POINT_MAX)
+			if (sharedPtrs.parameterShared->GetSkillPoint() >= SKILL_AND_SUPER_ATTACK_POINT_SPEND)
 			{
 				Skill();
 				sharedPtrs.parameterShared->SetAnim(CharacterAnimationType::ANIMATION_SKILL);
@@ -122,7 +122,7 @@ void CharacterMove::Step()
 
 		if (sharedPtrs.inputShared->IsTriggerBattle(TRIGGER_SUPER_ATTACK))
 		{
-			if (sharedPtrs.parameterShared->GetSuperAttackPoint() >= SKILL_AND_SUPER_ATTACK_POINT_MAX)
+			if (sharedPtrs.parameterShared->GetSuperAttackPoint() >= SKILL_AND_SUPER_ATTACK_POINT_SPEND)
 			{
 				SuperAttack();
 				sharedPtrs.parameterShared->SetAnim(CharacterAnimationType::ANIMATION_SUPER_ATTACK);
@@ -209,14 +209,15 @@ void CharacterMove::Draw()
 
 	if (!sharedPtrs.isSafety) return;
 
-	//sharedPtrs.parameterShared->GetAttackCollision().lock()->Draw();
-
 #ifdef _DEBUG
 	int power = sharedPtrs.parameterShared->GetCurrentPower();
 	float defence = sharedPtrs.parameterShared->GetDefenceMagni();
 	int killedNum = sharedPtrs.parameterShared->GetKilledNum();
 
-	//DrawFormatString(100, 160 + 150 * sharedPtrs.parameterShared->GetIndex(), COLOR_YELLOW, "power:%d defence:%f", power, defence);
+	if (sharedPtrs.parameterShared->IsBoss())
+	{
+		DrawFormatString(0, 0, COLOR_YELLOW, "SuperAttackPoint:%d", sharedPtrs.parameterShared->GetSuperAttackPoint());
+	}
 #endif // _DEBUG	
 }
 
@@ -266,7 +267,7 @@ void CharacterMove::CollisionStage(int stageCollisionHandle)
 	if (!sharedPtrs.isSafety) return;
 
 	VECTOR collisionPos = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetPos(); // コリジョンの位置
-	float collisionRadius = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetRadius();
+	float collisionRadius = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetSphereCollData().radius;
 
 	VECTOR pushBackVec = MyMath::VecZero();
 
@@ -311,33 +312,13 @@ void CharacterMove::CollisionStage(int stageCollisionHandle)
 	MV1CollResultPolyDimTerminate(hitResult);
 }
 
-void CharacterMove::CollisionCharacter(std::shared_ptr<Physics3D> characterPhysics)
+void CharacterMove::CollisionCharacter(VECTOR pushBack)
 {
 	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety) return;
 
-	VECTOR thisCollisionPos = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetPos(); // コリジョンの位置
-	float thisCollisionRadius = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetRadius();
-
-	VECTOR thisRealPos = sharedPtrs.physics3DShared->GetPos();
-	VECTOR pushedPos = thisRealPos;
-
-	VECTOR targetCollisionPos = characterPhysics->GetCollision<SphereCollision>()->GetPos(); // コリジョンの位置
-	float targetCollisionRadius = characterPhysics->GetCollision<SphereCollision>()->GetRadius();
-
-	VECTOR targetToThis = MyMath::VecCreate(targetCollisionPos, thisCollisionPos);
-	targetToThis.y = 0.0f;
-	float distance = VSize(targetToThis);
-	float radiusSum = thisCollisionRadius + targetCollisionRadius;
-
-	if (distance < radiusSum)
-	{
-		float pushBack = radiusSum - distance;
-		VECTOR pushBackDir = VScale(VNorm(targetToThis), pushBack);
-
-		sharedPtrs.physics3DShared->AddPushBack(pushBackDir);
-	}
+	sharedPtrs.physics3DShared->AddPushBack(pushBack);
 }
 
 void CharacterMove::CollisionDamage(std::shared_ptr<DamageCollision> damageCollision)
@@ -346,22 +327,8 @@ void CharacterMove::CollisionDamage(std::shared_ptr<DamageCollision> damageColli
 
 	if (!sharedPtrs.isSafety) return;
 
-	VECTOR thisCollisionPos = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetPos();
-	float thisCollisionRadius = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetRadius();
-
-	VECTOR damageCollisionPos = damageCollision->GetPos();
-	damageCollisionPos = VAdd(damageCollisionPos, damageCollision->GetPosOffset());
-	float damageCollisionRadius = damageCollision->GetRadius();
-
-	VECTOR thisToDamage = MyMath::VecCreate(thisCollisionPos, damageCollisionPos);
-	float distance = VSize(thisToDamage);
-	float radiusSum = thisCollisionRadius + damageCollisionRadius;
-
-	if (distance < radiusSum)
-	{
-		Damage(damageCollision->GetDamage());
-		damageCollision->AddHitIndex(sharedPtrs.parameterShared->GetIndex());
-	}
+	Damage(damageCollision->GetDamage());
+	damageCollision->AddHitIndex(sharedPtrs.parameterShared->GetIndex());
 }
 
 void CharacterMove::CollisionItem(std::shared_ptr<GameObject> itemObj)
@@ -370,40 +337,49 @@ void CharacterMove::CollisionItem(std::shared_ptr<GameObject> itemObj)
 
 	if (!sharedPtrs.isSafety) return;
 
-	VECTOR thisCollisionPos = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetPos();
-	float thisCollisionRadius = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetRadius();
+	auto itemCmp = itemObj->GetComponent<ItemBase>();
 
-	auto itemCollision = itemObj->GetComponent<Physics3D>()->GetCollision<SphereCollision>();
-
-	VECTOR itemCollisionPos = itemCollision->GetPos();
-	itemCollisionPos = VAdd(itemCollisionPos, itemCollision->GetPosOffset());
-	float itemCollisionRadius = itemCollision->GetRadius();
-
-	VECTOR thisToDamage = MyMath::VecCreate(thisCollisionPos, itemCollisionPos);
-	float distance = VSize(thisToDamage);
-	float radiusSum = thisCollisionRadius + itemCollisionRadius;
-
-	if (distance < radiusSum)
+	switch (itemCmp->GetType())
 	{
-		auto itemCmp = itemObj->GetComponent<ItemBase>();
+	case COIN:
+	{
+		std::shared_ptr<Coin> coinCmp = std::dynamic_pointer_cast<Coin>(itemCmp);
+		sharedPtrs.parameterShared->AddSuperAttackPoint(coinCmp->GetRewardPoint());
+		SoundManager::GetInstance()->GetSound()->PlaySE(SE_GET_COIN);
+		break;
+	}
+	case MISSION:
+		MissionManager::GetInstance()->CreateMission();
+		break;
+	default:
+		break;
+	}
+}
 
-		switch (itemCmp->GetType())
-		{
-		case COIN:
-		{
-			std::shared_ptr<Coin> coinCmp = std::dynamic_pointer_cast<Coin>(itemCmp);
-			sharedPtrs.parameterShared->AddSuperAttackPoint(coinCmp->GetRewardPoint());
-			SoundManager::GetInstance()->GetSound()->PlaySE(SE_GET_COIN);
-			break;
-		}
-		case MISSION:
-			MissionManager::GetInstance()->CreateMission();
-			break;
-		default:
-			break;
-		}
+void CharacterMove::CollisionGimmick(std::shared_ptr<GameObject> gimmickObj)
+{
+	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
 
-		itemObj->SetActive(false);
+	if (!sharedPtrs.isSafety) return;
+
+	auto gimmickCmp = gimmickObj->GetComponent<GimmickBase>();
+	GimmickType type = gimmickCmp->GetType();
+
+	switch (type)
+	{
+	case GIMMICK_TYPE_CONVEYOR:
+	{
+		auto conveyor = std::dynamic_pointer_cast<Conveyor>(gimmickCmp);
+		VECTOR conveyorDir = conveyor->GetDirection();
+		sharedPtrs.physics3DShared->AddMove(VScale(conveyorDir, CONVEYOR_MOVE_SPEED));
+		break;
+	}
+	case GIMMICK_TYPE_MAX:
+		break;
+	case GIMMICK_TYPE_NONE:
+		break;
+	default:
+		break;
 	}
 }
 
@@ -469,7 +445,7 @@ void CharacterMove::CreateState(CharacterStateType type)
 
 		std::shared_ptr<Timer> newTimer = stateObj->AddComponent<Timer>();
 		newState->SetTimer(newTimer);
-		newTimer->CountStart(10);
+		newTimer->CountStart(STATE_LIFE_TIME);
 		newTimer->SetInterval(3);
 
 		parameterShared->AddState(stateObj);

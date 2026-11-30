@@ -20,6 +20,8 @@ public:
 
 	ItemType GetType() const { return m_Type; }
 
+	void CollisionStage(int stageCollisionHandle);
+
 public:
 
 private:

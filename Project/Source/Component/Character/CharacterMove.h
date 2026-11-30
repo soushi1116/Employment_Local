@@ -11,6 +11,8 @@ class CharacterParameter;
 class Animator;
 class DamageCollision;
 
+constexpr int STATE_LIFE_TIME = 30;
+
 class CharacterMove : public Component
 {
 public:
@@ -23,9 +25,10 @@ public:
 	void Draw() override;
 
 	void CollisionStage(int stageCollisionHandle);
-	void CollisionCharacter(std::shared_ptr<Physics3D> characterPhysics);
+	void CollisionCharacter(VECTOR pushBack);
 	void CollisionDamage(std::shared_ptr<DamageCollision> damageCollision);
 	void CollisionItem(std::shared_ptr<GameObject> itemObj);
+	void CollisionGimmick(std::shared_ptr<GameObject> gimmickObj);
 
 	virtual void Attack();
 	virtual void Skill();

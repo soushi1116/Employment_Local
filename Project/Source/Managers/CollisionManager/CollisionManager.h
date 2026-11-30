@@ -34,17 +34,27 @@ public:
 	}
 
 public:
+	struct SphereSphereResult
+	{
+		bool hitFlg;
+		VECTOR pushBack;
+	};
+
 	void CheckCollision();
 
 	void AddDamageCollision(std::shared_ptr<DamageCollision> collision) { m_DamageCollisions.push_back(collision); }
 
-	void CollisionPointBox(VECTOR pos, std::shared_ptr<BoxCollision> box);
+	bool CollisionPointArea(VECTOR pos, std::shared_ptr<BoxCollision> box);
+	SphereSphereResult CollisionSphereSphere(CollisionBase::SphereCollData thisColl, CollisionBase::SphereCollData targetColl);
 
 private:
 	void CheckCharacterStage();
 	void CheckCharacterCharacter();
 	void CheckCharacterDamage();
 	void CheckCharacterItem();
+	void CheckCharacterGimmick();
+
+	void CheckItemStage();
 
 private:
 	static CollisionManager* m_Instance;

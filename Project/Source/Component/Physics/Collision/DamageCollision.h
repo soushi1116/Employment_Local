@@ -15,7 +15,8 @@ public:
 
 	void Draw() override;
 
-	float GetRadius() const { return m_Radius; }
+	SphereCollData GetDamageCollData() const { return m_SphereCollData; }
+
 	bool IsActive() const { return m_Active; }
 	bool IsBoss() const { return m_IsBoss; }
 	int GetDamage() const { return m_Damage; }
@@ -29,7 +30,7 @@ public:
 		return false;
 	}
 
-	void SetRadius(float radius) { m_Radius = radius; }
+	void SetRadius(float radius) { m_SphereCollData.radius = radius; }
 	void SetActive(bool active) 
 	{
 		// 非アクティブ→アクティブにするときにHitIndex初期化
@@ -44,7 +45,7 @@ public:
 	void SetIsBoss(bool isBoss) { m_IsBoss = isBoss; }
 
 private:
-	float m_Radius;
+	SphereCollData m_SphereCollData;
 	bool m_Active;
 	bool m_IsBoss;
 	int m_Damage;
