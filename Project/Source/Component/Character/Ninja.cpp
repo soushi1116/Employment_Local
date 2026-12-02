@@ -35,7 +35,7 @@ void Ninja::Update()
 {
 	CharacterMove::Update();
 
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 

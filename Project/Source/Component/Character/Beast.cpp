@@ -31,7 +31,7 @@ void Beast::Update()
 {
 	CharacterMove::Update();
 
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -132,7 +132,7 @@ void Beast::Skill()
 {
 	CharacterMove::Skill();
 
-	EffectManager::GetInstance()->PlayEffect(EFFEKSEER_BOOST, m_Physics3D);
+	EffectManager::GetInstance()->PlayEffect(EFFEKSEER_BOOST, m_WeakMembers.physics3DWeak);
 
 	CreateState(STATE_BOOST);
 }

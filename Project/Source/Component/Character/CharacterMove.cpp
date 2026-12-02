@@ -12,15 +12,13 @@
 #include "../../FPS/FPSManager.h"
 #include "../../Sound/SoundManager.h"
 #include "../../Input/Input.h"
+#include "CharacterCollision.h"
+#include "StateManager.h"
 
 constexpr float GRAVITY_ACCEL = 0.01f;
 constexpr float CHARACTER_ROTATION_SPEED = 0.03f;
 
 constexpr float STICK_INPUT_OFFSET = 10000.0f;
-
-const VECTOR STATE_ICON_DEFAULT_POS = MyMath::Vec2D(400.0f, 100.0f);
-const VECTOR STATE_ICON_POS_INTERVAL = MyMath::Vec2D(50.0f, 150.0f);
-constexpr float STATE_ICON_EXRATE = 0.7f;
 
 CharacterMove::CharacterMove(GameObject* owner) : Component(owner)
 {
@@ -34,15 +32,15 @@ CharacterMove::~CharacterMove()
 
 void CharacterMove::Start()
 {
-	m_Input = m_Owner->GetComponent<CharacterInput>();
-	m_Physics3D = m_Owner->GetComponent<Physics3D>();
-	m_Parameter = m_Owner->GetComponent<CharacterParameter>();
-	m_Animator = m_Owner->GetComponent<Animator>();
+	m_WeakMembers.inputWeak = m_Owner->GetComponent<CharacterInput>();
+	m_WeakMembers.physics3DWeak = m_Owner->GetComponent<Physics3D>();
+	m_WeakMembers.parameterWeak = m_Owner->GetComponent<CharacterParameter>();
+	m_WeakMembers.animatorWeak = m_Owner->GetComponent<Animator>();
 }
 
 void CharacterMove::Step()
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -150,7 +148,7 @@ void CharacterMove::Step()
 
 void CharacterMove::Update()
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -205,7 +203,7 @@ void CharacterMove::Update()
 
 void CharacterMove::Draw()
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -225,7 +223,7 @@ void CharacterMove::Attack()
 {
 	AttackDirOffset();
 
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -236,7 +234,7 @@ void CharacterMove::Attack()
 
 void CharacterMove::Skill()
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -250,7 +248,7 @@ void CharacterMove::SuperAttack()
 {
 	AttackDirOffset();
 
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -262,59 +260,16 @@ void CharacterMove::SuperAttack()
 
 void CharacterMove::CollisionStage(int stageCollisionHandle)
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
-	VECTOR collisionPos = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetPos(); // ÉRÉäÉWÉáÉìÇÃà íu
-	float collisionRadius = sharedPtrs.physics3DShared->GetCollision<SphereCollision>()->GetSphereCollData().radius;
-
-	VECTOR pushBackVec = MyMath::VecZero();
-
-	bool onFloor = false;
-
-	MV1_COLL_RESULT_POLY_DIM hitResult = MV1CollCheck_Sphere(stageCollisionHandle, -1, collisionPos, collisionRadius);
-
-	for (int i = 0; i < hitResult.HitNum; i++)
-	{
-		MV1_COLL_RESULT_POLY polygon = hitResult.Dim[i];
-
-		VECTOR centerToHitPos = MyMath::VecCreate(collisionPos, polygon.HitPosition);
-		float distance = VSize(centerToHitPos);
-		float pushBack = collisionRadius - distance;
-
-		if (polygon.Normal.y > 0.1f)
-		{
-			float heightDiff = polygon.HitPosition.y - collisionPos.y;
-
-			// çÇÇ≥Ç™Ç†ÇÈÇ‡ÇÃÇÕñ≥éã
-			if (heightDiff < -1.0f)
-			{
-				if (pushBack > pushBackVec.y)
-				{
-					pushBackVec.y = pushBack;
-				}
-
-				onFloor = true;
-			}
-		}
-		else
-		{
-			pushBackVec = VScale(polygon.Normal, pushBack);
-			sharedPtrs.physics3DShared->AddPushBack(pushBackVec);
-		}
-	}
-
-	
-
-	sharedPtrs.physics3DShared->SetUseGravity(!onFloor);
-
-	MV1CollResultPolyDimTerminate(hitResult);
+	CharacterCollision::CollisionStage(sharedPtrs, stageCollisionHandle);
 }
 
 void CharacterMove::CollisionCharacter(VECTOR pushBack)
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -323,7 +278,7 @@ void CharacterMove::CollisionCharacter(VECTOR pushBack)
 
 void CharacterMove::CollisionDamage(std::shared_ptr<DamageCollision> damageCollision)
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -333,59 +288,25 @@ void CharacterMove::CollisionDamage(std::shared_ptr<DamageCollision> damageColli
 
 void CharacterMove::CollisionItem(std::shared_ptr<GameObject> itemObj)
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
-	auto itemCmp = itemObj->GetComponent<ItemBase>();
-
-	switch (itemCmp->GetType())
-	{
-	case COIN:
-	{
-		std::shared_ptr<Coin> coinCmp = std::dynamic_pointer_cast<Coin>(itemCmp);
-		sharedPtrs.parameterShared->AddSuperAttackPoint(coinCmp->GetRewardPoint());
-		SoundManager::GetInstance()->GetSound()->PlaySE(SE_GET_COIN);
-		break;
-	}
-	case MISSION:
-		MissionManager::GetInstance()->CreateMission();
-		break;
-	default:
-		break;
-	}
+	CharacterCollision::CollisionItem(sharedPtrs, itemObj);
 }
 
 void CharacterMove::CollisionGimmick(std::shared_ptr<GameObject> gimmickObj)
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
-	auto gimmickCmp = gimmickObj->GetComponent<GimmickBase>();
-	GimmickType type = gimmickCmp->GetType();
-
-	switch (type)
-	{
-	case GIMMICK_TYPE_CONVEYOR:
-	{
-		auto conveyor = std::dynamic_pointer_cast<Conveyor>(gimmickCmp);
-		VECTOR conveyorDir = conveyor->GetDirection();
-		sharedPtrs.physics3DShared->AddMove(VScale(conveyorDir, CONVEYOR_MOVE_SPEED));
-		break;
-	}
-	case GIMMICK_TYPE_MAX:
-		break;
-	case GIMMICK_TYPE_NONE:
-		break;
-	default:
-		break;
-	}
+	CharacterCollision::CollisionGimmick(sharedPtrs, gimmickObj);
 }
 
 void CharacterMove::Damage(int damage)
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -396,23 +317,23 @@ void CharacterMove::Damage(int damage)
 		BattleManager::GetInstance()->AddDamageAmount(damage);
 	}
 
-	EffectManager::GetInstance()->PlayEffect(EFFEKSEER_DAMAGE, m_Physics3D);
+	EffectManager::GetInstance()->PlayEffect(EFFEKSEER_DAMAGE, sharedPtrs.physics3DShared);
 }
 
 void CharacterMove::HPHeal(int amount)
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
 	sharedPtrs.parameterShared->IncreaseHP(amount);
 
-	EffectManager::GetInstance()->PlayEffect(EFFEKSEER_HP_HEAL, m_Physics3D);
+	EffectManager::GetInstance()->PlayEffect(EFFEKSEER_HP_HEAL, sharedPtrs.physics3DShared);
 }
 
 void CharacterMove::Die()
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -433,128 +354,20 @@ void CharacterMove::Die()
 
 void CharacterMove::CreateState(CharacterStateType type)
 {
-	if (auto parameterShared = m_Parameter.lock())
-	{
-		auto stateObj = std::make_shared<GameObject>();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
-		std::shared_ptr<CharacterState> newState = stateObj->AddComponent<CharacterState>();
+	if (!sharedPtrs.isSafety) return;
 
-		newState->SetType(type);
-		newState->SetActive(true);
-		newState->SetParent(parameterShared);
-
-		std::shared_ptr<Timer> newTimer = stateObj->AddComponent<Timer>();
-		newState->SetTimer(newTimer);
-		newTimer->CountStart(STATE_LIFE_TIME);
-		newTimer->SetInterval(3);
-
-		parameterShared->AddState(stateObj);
-
-		const char* iconPath = "";
-
-		switch (type)
-		{
-		case STATE_POWER_UP:
-			EffectManager::GetInstance()->PlayEffect(EFFEKSEER_POWER_UP, m_Physics3D);
-			iconPath = "Data/UI/BattleScene/PowerUpIcon.png";
-			parameterShared->AddPowerMagni(1.5f);
-			break;
-		case STATE_DEFENCE_UP:
-			EffectManager::GetInstance()->PlayEffect(EFFEKSEER_DEFENCE_UP, m_Physics3D);
-			iconPath = "Data/UI/BattleScene/DefenceUpIcon.png";
-			parameterShared->AddDefenceMagni(1.5f);
-			break;
-		case STATE_BOOST:
-			EffectManager::GetInstance()->PlayEffect(EFFEKSEER_BOOST, m_Physics3D);
-			iconPath = "Data/UI/BattleScene/BoostIcon.png";
-			parameterShared->AddPowerMagni(2.0f);
-			parameterShared->AddDefenceMagni(0.5f);
-			break;
-		case STATE_SPEED_UP:
-			EffectManager::GetInstance()->PlayEffect(EFFEKSEER_SPEED_UP, m_Physics3D);
-			iconPath = "Data/UI/BattleScene/SpeedUpIcon.png";
-			parameterShared->AddSpeedMagni(1.5f);
-			break;
-		case STATE_POISONED:
-			EffectManager::GetInstance()->PlayEffect(EFFEKSEER_POISON, m_Physics3D);
-			iconPath = "Data/UI/BattleScene/poisonIcon.png";
-			break;
-		case STATE_INVISIBLE:
-			break;
-		case STATE_TYPE_MAX:
-			break;
-		case STATE_TYPE_NONE:
-			break;
-		default:
-			break;
-		}
-
-		auto iconRenderer = stateObj->AddComponent<SpriteRenderer>(iconPath);
-		iconRenderer->SetActive(true);
-		iconRenderer->SetExRate(VGet(STATE_ICON_EXRATE, STATE_ICON_EXRATE, 0.0f));
-
-		newState->SetIcon(iconRenderer);
-
-		SceneBase* nowScene = SceneManager::GetInstance()->GetNowScene();
-		nowScene->Instantiate(stateObj);
-	}
+	StateManager::CreateState(sharedPtrs, type);
 }
 
 void CharacterMove::DeleteState()
 {
-	auto parameterShared = m_Parameter.lock();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
-	if (!parameterShared) return;
+	if (!sharedPtrs.isSafety) return;
 
-	auto& states = parameterShared->GetStates();
-
-	if (states.empty()) return;
-
-	SceneBase* nowScene = SceneManager::GetInstance()->GetNowScene();
-
-	states.erase(
-		std::remove_if(states.begin(), states.end(),
-			[](const auto& state)
-			{
-				auto statePtr = state.lock();
-
-				if (!statePtr) return true;
-
-				std::shared_ptr <CharacterState> stateCmp = statePtr->GetComponent<CharacterState>();
-
-				if (!stateCmp) return true;
-
-				if (!stateCmp->IsActive())
-				{
-					statePtr->SetActive(false);
-					return true;
-				}
-
-				return false;
-			}),
-		states.end()
-	);
-}
-
-CharacterMove::SharedMembers CharacterMove::CheckMemberPtrs()
-{
-	CharacterMove::SharedMembers ptrs;
-
-	ptrs.animatorShared = m_Animator.lock();
-	ptrs.inputShared = m_Input.lock();
-	ptrs.parameterShared = m_Parameter.lock();
-	ptrs.physics3DShared = m_Physics3D.lock();
-
-	if (!ptrs.animatorShared || !ptrs.inputShared || !ptrs.parameterShared || !ptrs.physics3DShared)
-	{
-		ptrs.isSafety = false;
-	}
-	else
-	{
-		ptrs.isSafety = true;
-	}
-
-	return ptrs;
+	StateManager::DeleteState(sharedPtrs);
 }
 
 /// <summary>
@@ -562,7 +375,7 @@ CharacterMove::SharedMembers CharacterMove::CheckMemberPtrs()
 /// </summary>
 void CharacterMove::AttackDirOffset()
 {
-	CharacterMove::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterContext::SharedMembers sharedPtrs = CharacterContext::CheckMemberPtrs(m_WeakMembers);
 
 	if (!sharedPtrs.isSafety) return;
 

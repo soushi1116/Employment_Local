@@ -4,6 +4,8 @@
 #include "CharacterState.h"
 #include <memory>
 #include "../../Managers/EffectManager/EffectManager.h"
+#include "../../MyMath/MyMath.h"
+#include "CharacterContext.h"
 
 class Physics3D;
 class CharacterInput;
@@ -12,6 +14,10 @@ class Animator;
 class DamageCollision;
 
 constexpr int STATE_LIFE_TIME = 30;
+
+const VECTOR STATE_ICON_DEFAULT_POS = MyMath::Vec2D(400.0f, 100.0f);
+const VECTOR STATE_ICON_POS_INTERVAL = MyMath::Vec2D(50.0f, 150.0f);
+constexpr float STATE_ICON_EXRATE = 0.7f;
 
 class CharacterMove : public Component
 {
@@ -41,22 +47,8 @@ public:
 	void CreateState(CharacterStateType type);
 	void DeleteState();
 
-	void AttackDirOffset();
+	void AttackDirOffset();	
 
 protected:
-	struct SharedMembers
-	{
-		std::shared_ptr<Physics3D> physics3DShared;
-		std::shared_ptr<CharacterInput> inputShared;
-		std::shared_ptr<CharacterParameter> parameterShared;
-		std::shared_ptr<Animator> animatorShared;
-		bool isSafety = false;
-	};
-
-	std::weak_ptr<Physics3D> m_Physics3D;
-	std::weak_ptr<CharacterInput> m_Input;
-	std::weak_ptr<CharacterParameter> m_Parameter;
-	std::weak_ptr<Animator> m_Animator;
-
-	SharedMembers CheckMemberPtrs();
+	CharacterContext::WeakMembers m_WeakMembers;
 };
