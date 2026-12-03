@@ -61,7 +61,7 @@ void CharacterAI::Step()
 
 	(this->*m_StateFunc[m_MoveType])();
 
-	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterAI::SharedMembers sharedPtrs = CharacterAI::CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -124,7 +124,7 @@ void CharacterAI::Step()
 /// </summary>
 void CharacterAI::Track()
 {
-	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterAI::SharedMembers sharedPtrs = CharacterAI::CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -149,7 +149,7 @@ void CharacterAI::Track()
 /// </summary>
 void CharacterAI::AvoidObstacle()
 {
-	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterAI::SharedMembers sharedPtrs = CharacterAI::CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -212,7 +212,7 @@ void CharacterAI::AvoidObstacle()
 /// </summary>
 void CharacterAI::Attack()
 {
-	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterAI::SharedMembers sharedPtrs = CharacterAI::CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -254,7 +254,7 @@ void CharacterAI::Attack()
 /// </summary>
 void CharacterAI::Skill()
 {
-	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterAI::SharedMembers sharedPtrs = CharacterAI::CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -268,7 +268,7 @@ void CharacterAI::Skill()
 /// </summary>
 void CharacterAI::SuperAttack()
 {
-	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterAI::SharedMembers sharedPtrs = CharacterAI::CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -298,7 +298,7 @@ void CharacterAI::GetItem()
 /// </summary>
 void CharacterAI::SearchTarget()
 {
-	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterAI::SharedMembers sharedPtrs = CharacterAI::CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety) return;
 
@@ -345,7 +345,7 @@ void CharacterAI::SearchTarget()
 /// <returns>è’ìÀèÓïÒ</returns>
 MV1_COLL_RESULT_POLY_DIM CharacterAI::CheckObstacleTarget()
 {
-	CharacterAI::SharedMembers sharedPtrs = CheckMemberPtrs();
+	CharacterAI::SharedMembers sharedPtrs = CharacterAI::CheckMemberPtrs();
 
 	if (!sharedPtrs.isSafety)
 	{

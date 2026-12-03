@@ -26,7 +26,7 @@ namespace CharacterContext
 		std::weak_ptr<Animator> animatorWeak;
 	};
 
-	SharedMembers CheckMemberPtrs(WeakMembers weakPtrs)
+	inline SharedMembers CheckMemberPtrs(WeakMembers weakPtrs)
 	{
 		SharedMembers ptrs;
 
