@@ -66,6 +66,8 @@ void MapSelectScene::Start()
 	Instantiate(buttonForestMapObj);
 
 	mapSelectGroup->SetActive(true);
+
+	mapSelectGroup->SetUp();
 }
 
 void MapSelectScene::Step()

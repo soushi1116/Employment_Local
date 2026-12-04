@@ -71,7 +71,7 @@ void CharacterSelectScene::Start()
 	auto fairyButtonObj = rendererManager->CreateUIButton("Data/UI/CharacterSelectScene/Fairy.png", FAIRY_POS, VGet(1.0f, 1.0f, 1.0f), 0.0f, MyMath::Vec2DInt(1, 3), characterSelectGroup);
 	auto robotButtonObj = rendererManager->CreateUIButton("Data/UI/CharacterSelectScene/Robot.png", ROBOT_POS, VGet(1.0f, 1.0f, 1.0f), 0.0f, MyMath::Vec2DInt(1, 4), characterSelectGroup);
 
-	characterSelectGroup->SetTotalIndex(MyMath::Vec2DInt(1, 3));
+	characterSelectGroup->SetTotalIndex(MyMath::Vec2DInt(1, 1));
 
 	Instantiate(characterSelectGroupObj);
 	Instantiate(bgObj);
@@ -81,6 +81,8 @@ void CharacterSelectScene::Start()
 	Instantiate(robotButtonObj);
 
 	characterSelectGroup->SetActive(true);
+
+	characterSelectGroup->SetUp();
 
 	CameraManager* cameraManager = CameraManager::GetInstance();
 	cameraManager->CreateCamera(FIXED_CAMERA);

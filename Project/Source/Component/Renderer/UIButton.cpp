@@ -8,6 +8,7 @@ UIButton::UIButton(GameObject* owner, const char* filePath)
 	: RendererBase(owner, filePath)
 	, m_Index{ MyMath::Vec2DInt(0, 0) }
 	, m_IsSelected(false)
+	, m_IsSelectable(false)
 {
 
 }
@@ -50,7 +51,11 @@ void UIButton::Update()
 		rendererPtr->SetActive(true);
 	}
 
-	if (m_IsSelected)
+	if (!m_IsSelectable)
+	{
+		rendererPtr->SetBright(0.2f);
+	}
+	else if (m_IsSelected)
 	{
 		rendererPtr->SetBright(1.0f);
 	}

@@ -63,6 +63,8 @@ void HomeScene::Start()
 	Instantiate(buttonOptionObj);
 
 	homeGroup->SetActive(true);
+
+	homeGroup->SetUp();
 }
 
 void HomeScene::Step()

@@ -10,8 +10,7 @@
 #include <algorithm>
 #include "../MyColor/MyColor.h"
 #include "../ShadowMap/ShadowMap.h"
-
-constexpr int CHANGE_SCENE_INTERVAL = 2;
+#include "SceneManager.h"
 
 SceneBase* SceneBase::s_Instance = nullptr;
 
@@ -71,7 +70,9 @@ void SceneBase::Update()
 		go->Update();
 	}	
 
-	if (Event::ChangeScene(CHANGE_SCENE_INTERVAL))
+	SceneType type = SceneManager::GetInstance()->GetNowSceneType();
+
+	if (Event::ChangeScene(CHANGE_SCENE_INTERVAL[type]))
 	{
 		m_SceneChangeEnd = true;
 

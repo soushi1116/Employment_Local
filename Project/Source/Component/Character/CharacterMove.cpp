@@ -239,7 +239,7 @@ void CharacterMove::Skill()
 	if (!sharedPtrs.isSafety) return;
 
 	sharedPtrs.parameterShared->SetAction(CharacterAction::ACTION_SKILL);
-	sharedPtrs.parameterShared->AddSkillPoint(-SKILL_AND_SUPER_ATTACK_POINT_MAX);
+	sharedPtrs.parameterShared->AddSkillPoint(-SKILL_AND_SUPER_ATTACK_POINT_SPEND);
 
 	sharedPtrs.parameterShared->SetActionSEPlayed(false);
 }
@@ -253,7 +253,7 @@ void CharacterMove::SuperAttack()
 	if (!sharedPtrs.isSafety) return;
 
 	sharedPtrs.parameterShared->SetAction(CharacterAction::ACTION_SUPER_ATTACK);
-	sharedPtrs.parameterShared->AddSuperAttackPoint(-SKILL_AND_SUPER_ATTACK_POINT_MAX);
+	sharedPtrs.parameterShared->AddSuperAttackPoint(-SKILL_AND_SUPER_ATTACK_POINT_SPEND);
 
 	sharedPtrs.parameterShared->SetActionSEPlayed(false);
 }

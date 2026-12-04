@@ -9,13 +9,13 @@
 #include "../FPS/FPSManager.h"
 #include "../Event/Event.h"
 
-const VECTOR BOSS_UI_RESULT_POS = MyMath::Vec2D(450.0f, 250.0f);
-const VECTOR CHALLENGER_UI_RESULT_POS = MyMath::Vec2D(1150.0f, 250.0f);
+const VECTOR BOSS_UI_RESULT_POS = MyMath::Vec2D(450.0f, 300.0f);
+const VECTOR CHALLENGER_UI_RESULT_POS = MyMath::Vec2D(1150.0f, 300.0f);
 
-const VECTOR RESULT_TEXT_POS = MyMath::Vec2D(800.0f, 100.0f);
+const VECTOR RESULT_TEXT_POS = MyMath::Vec2D(800.0f, 150.0f);
 
-const VECTOR TO_HOME_BUTTON_POS = MyMath::Vec2D(250.0f, 700.0f);
-const VECTOR TO_NEXT_BATTLE_BUTTON_POS = MyMath::Vec2D(650.0f, 700.0f);
+const VECTOR TO_HOME_BUTTON_POS = MyMath::Vec2D(500.0f, 750.0f);
+const VECTOR TO_NEXT_BATTLE_BUTTON_POS = MyMath::Vec2D(1100.0f, 750.0f);
 
 ResultScene::ResultScene() : SceneBase()
 {
@@ -79,8 +79,8 @@ void ResultScene::Start()
 		loseTextPos = BOSS_UI_RESULT_POS;
 	}
 
-	auto winTextObj = rendererManager->CreateUIImage("Data/UI/ResultScene/Result_Win.png", winTextPos, VGet(1.0f, 1.0f, 1.0f), 0.0f);
-	auto loseTextObj = rendererManager->CreateUIImage("Data/UI/ResultScene/Result_Lose.png", loseTextPos, VGet(1.0f, 1.0f, 1.0f), 0.0f);
+	auto winTextObj = rendererManager->CreateUIImage("Data/UI/ResultScene/Result_Win.png", winTextPos, VGet(1.2f, 1.2f, 1.2f), 0.0f);
+	auto loseTextObj = rendererManager->CreateUIImage("Data/UI/ResultScene/Result_Lose.png", loseTextPos, VGet(1.2f, 1.2f, 1.2f), 0.0f);
 
 	const auto& characterParams = CharacterManager::GetInstance()->GetParametersForResult();
 
@@ -104,6 +104,10 @@ void ResultScene::Start()
 	Instantiate(buttonNextBattleObj);
 	Instantiate(winTextObj);
 	Instantiate(loseTextObj);
+
+	resultGroup->SetActive(true);
+
+	resultGroup->SetUp();
 }
 
 void ResultScene::Step()

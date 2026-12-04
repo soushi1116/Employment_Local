@@ -17,6 +17,8 @@ public:
 	void Start() override;
 	void Update() override;
 
+	void SetUp();
+
 public:
 	void AddUIButton(UIButton* button) { m_UIButtons.push_back(button); }
 	void SetGroupName(ButtonGroupName name) { m_GroupName = name; }

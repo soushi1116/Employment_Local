@@ -122,26 +122,6 @@ public:
 		}
 	}
 
-	void SpendSkillPoint()
-	{
-		m_SkillPoint -= m_SkillPointSpend;
-
-		if (m_SkillPoint < 0)
-		{
-			m_SkillPoint = 0;
-		}
-	}
-
-	void SpendSuperAttackPoint()
-	{
-		m_SuperAttackPoint -= m_SuperAttackPointSpend;
-
-		if (m_SuperAttackPoint < 0)
-		{
-			m_SuperAttackPoint = 0;
-		}
-	}
-
 	void SetSpeed(float speed) { m_Speed = speed; }
 	void SetAttackRange(float range) { m_AttackRange = range; }
 	void SetSuperAttackRange(float range) { m_SuperAttackRange = range; }

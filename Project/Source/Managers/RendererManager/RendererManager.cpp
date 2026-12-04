@@ -7,10 +7,10 @@
 const VECTOR PLAYER_BATTLE_UI_POS = MyMath::Vec2D(200.0f, 80.0f);
 const VECTOR BOSS_BATTLE_UI_POS = MyMath::Vec2D(1400.0f, 80.0f);
 
-const VECTOR RESULT_UI_DEFAULT_POS = MyMath::Vec2D(450.0f, 400.0f);
+const VECTOR RESULT_UI_DEFAULT_POS = MyMath::Vec2D(450.0f, 500.0f);
 
-const VECTOR ICON_POS_OFFSET = MyMath::Vec2D(100.0f, 0.0f);
-const VECTOR NAME_POS_OFFSET = MyMath::Vec2D(-130.0f, -30.0f);
+const VECTOR ICON_POS_OFFSET_BATTLE = MyMath::Vec2D(100.0f, 0.0f);
+const VECTOR NAME_POS_OFFSET_BATTLE = MyMath::Vec2D(-130.0f, -30.0f);
 const VECTOR HP_BAR_POS_OFFSET = MyMath::Vec2D(-50.0f, 30.0f);
 const VECTOR HP_GAUGE_POS_OFFSET = MyMath::Vec2D(-102.0f, -51.0f);
 constexpr float FRAME_POS_X_INTERVAL_RESULT = 700.0f;
@@ -19,13 +19,16 @@ constexpr float FRAME_POS_Y_INTERVAL = 150.0f;
 const VECTOR SKILL_UI_POS = MyMath::Vec2D(200.0f, 800.0f);
 const VECTOR SUPER_ATTACK_UI_POS = MyMath::Vec2D(500.0f, 800.0f);
 
+const VECTOR ICON_POS_OFFSET_RESULT = MyMath::Vec2D(120.0f, 0.0f);
+const VECTOR NAME_POS_OFFSET_RESULT = MyMath::Vec2D(-180.0f, -30.0f);
+
 RendererManager* RendererManager::m_Instance = nullptr;
 
 RendererManager::RendererManager()
 {
 	m_FontHandle[TIMER_TEXT] = CreateFontToHandle("HGSënâpäpŒﬂØÃﬂëÃ", 40, -1);
 	m_FontHandle[NAME_BATTLE_SCENE] = CreateFontToHandle("HGSënâpäpŒﬂØÃﬂëÃ", 42, -1);
-	m_FontHandle[NAME_RESULT_SCENE] = CreateFontToHandle("HGSënâpäpŒﬂØÃﬂëÃ", 84, -1);
+	m_FontHandle[NAME_RESULT_SCENE] = CreateFontToHandle("HGSënâpäpŒﬂØÃﬂëÃ", 64, -1);
 	m_FontHandle[MISSION_TEXT] = CreateFontToHandle("HGSënâpäpŒﬂØÃﬂëÃ", 30, -1);
 }
 
@@ -204,7 +207,7 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterBattleU
 	// ÉAÉCÉRÉìê∂ê¨
 	std::shared_ptr<GameObject> iconImage = nullptr;
 
-	VECTOR iconPos = VAdd(defaultPos, ICON_POS_OFFSET);
+	VECTOR iconPos = VAdd(defaultPos, ICON_POS_OFFSET_BATTLE);
 
 	switch (characterParam->GetType())
 	{
@@ -232,7 +235,7 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterBattleU
 	// ñºëOê∂ê¨
 	std::shared_ptr<GameObject> nameText = nullptr;
 
-	VECTOR namePos = VAdd(defaultPos, NAME_POS_OFFSET);
+	VECTOR namePos = VAdd(defaultPos, NAME_POS_OFFSET_BATTLE);
 	auto color = COLOR_BLACK;
 
 	if (characterParam->IsBoss()) color = COLOR_WHITE;
@@ -338,11 +341,11 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterResultU
 
 	if (characterParam->IsBoss())
 	{
-		frameImage = CreateUIImage("Data/UI/BattleScene/BossFrame.png", defaultPos, VGet(1.2f, 1.2f, 1.0f), 0.0f);
+		frameImage = CreateUIImage("Data/UI/BattleScene/BossFrame.png", defaultPos, VGet(1.6f, 1.6f, 1.0f), 0.0f);
 	}
 	else
 	{
-		frameImage = CreateUIImage("Data/UI/BattleScene/ChallengerFrame.png", defaultPos, VGet(1.2f, 1.2f, 1.0f), 0.0f);
+		frameImage = CreateUIImage("Data/UI/BattleScene/ChallengerFrame.png", defaultPos, VGet(1.6f, 1.6f, 1.0f), 0.0f);
 	}
 
 	characterUI.push_back(frameImage);
@@ -350,24 +353,24 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterResultU
 	// ÉAÉCÉRÉìê∂ê¨
 	std::shared_ptr<GameObject> iconImage = nullptr;
 
-	VECTOR iconPos = VAdd(defaultPos, ICON_POS_OFFSET);
+	VECTOR iconPos = VAdd(defaultPos, ICON_POS_OFFSET_RESULT);
 
 	switch (characterParam->GetType())
 	{
 	case CharacterType::KNIGHT:
-		iconImage = CreateUIImage("Data/UI/Character/KnightIcon.png", iconPos, VGet(0.6f, 0.6f, 1.0f), 0.0f);
+		iconImage = CreateUIImage("Data/UI/Character/KnightIcon.png", iconPos, VGet(0.7f, 0.7f, 1.0f), 0.0f);
 		break;
 	case CharacterType::NINJA:
-		iconImage = CreateUIImage("Data/UI/Character/NinjaIcon.png", iconPos, VGet(0.6f, 0.6f, 1.0f), 0.0f);
+		iconImage = CreateUIImage("Data/UI/Character/NinjaIcon.png", iconPos, VGet(0.7f, 0.7f, 1.0f), 0.0f);
 		break;
 	case CharacterType::FAIRY:
-		iconImage = CreateUIImage("Data/UI/Character/FairyIcon.png", iconPos, VGet(0.6f, 0.6f, 1.0f), 0.0f);
+		iconImage = CreateUIImage("Data/UI/Character/FairyIcon.png", iconPos, VGet(0.7f, 0.7f, 1.0f), 0.0f);
 		break;
 	case CharacterType::ROBOT:
-		iconImage = CreateUIImage("Data/UI/Character/RobotIcon.png", iconPos, VGet(0.6f, 0.6f, 1.0f), 0.0f);
+		iconImage = CreateUIImage("Data/UI/Character/RobotIcon.png", iconPos, VGet(0.7f, 0.7f, 1.0f), 0.0f);
 		break;
 	case CharacterType::BEAST:
-		iconImage = CreateUIImage("Data/UI/Character/BeastIcon.png", iconPos, VGet(0.6f, 0.6f, 1.0f), 0.0f);
+		iconImage = CreateUIImage("Data/UI/Character/BeastIcon.png", iconPos, VGet(0.7f, 0.7f, 1.0f), 0.0f);
 		break;
 	default:
 		break;
@@ -378,7 +381,7 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterResultU
 	// ñºëOê∂ê¨
 	std::shared_ptr<GameObject> nameText = nullptr;
 
-	VECTOR namePos = VAdd(defaultPos, NAME_POS_OFFSET);
+	VECTOR namePos = VAdd(defaultPos, NAME_POS_OFFSET_RESULT);
 
 	auto nameColor = COLOR_BLACK;
 	if (characterParam->IsBoss()) nameColor = COLOR_WHITE;
@@ -386,19 +389,19 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterResultU
 	switch (characterParam->GetType())
 	{
 	case CharacterType::KNIGHT:
-		nameText = CreateUIText(namePos, nameColor, NAME_BATTLE_SCENE, "Knight");
+		nameText = CreateUIText(namePos, nameColor, NAME_RESULT_SCENE, "Knight");
 		break;
 	case CharacterType::NINJA:
-		nameText = CreateUIText(namePos, nameColor, NAME_BATTLE_SCENE, "Ninja");
+		nameText = CreateUIText(namePos, nameColor, NAME_RESULT_SCENE, "Ninja");
 		break;
 	case CharacterType::FAIRY:
-		nameText = CreateUIText(namePos, nameColor, NAME_BATTLE_SCENE, "Fairy");
+		nameText = CreateUIText(namePos, nameColor, NAME_RESULT_SCENE, "Fairy");
 		break;
 	case CharacterType::ROBOT:
-		nameText = CreateUIText(namePos, nameColor, NAME_BATTLE_SCENE, "Robot");
+		nameText = CreateUIText(namePos, nameColor, NAME_RESULT_SCENE, "Robot");
 		break;
 	case CharacterType::BEAST:
-		nameText = CreateUIText(namePos, nameColor, NAME_BATTLE_SCENE, "Beast");
+		nameText = CreateUIText(namePos, nameColor, NAME_RESULT_SCENE, "Beast");
 		break;
 	default:
 		break;

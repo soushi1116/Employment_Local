@@ -29,6 +29,21 @@ void UIButtonGroup::Start()
 	m_FrameInterval = CURSOR_MOVE_INTERVAL;
 }
 
+void UIButtonGroup::SetUp()
+{
+	for (auto& button : m_UIButtons)
+	{
+		if (button->GetIndex().x <= m_TotalIndex.x && button->GetIndex().y <= m_TotalIndex.y)
+		{
+			button->SetSelectable(true);
+		}
+		else
+		{
+			button->SetSelectable(false);
+		}
+	}
+}
+
 void UIButtonGroup::Update()
 {
 	if (!m_Active)

@@ -37,6 +37,7 @@ public:
 
 public:
 	SceneBase* GetNowScene() { return m_NowScene; }
+	SceneType GetNowSceneType() const { return m_NowSceneType; }
 
 private:
 	void InitScene();

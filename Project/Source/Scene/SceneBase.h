@@ -4,8 +4,11 @@
 #include <memory>
 #include <algorithm>
 #include "../Component/GameObject.h"
+#include "SceneParameter.h"
 
 class UUIInput;
+
+constexpr int CHANGE_SCENE_INTERVAL[SCENE_TYPE_MAX] = { 2, 2, 2, 2, 2, 2, 5, 2, 5 };
 
 class SceneBase
 {

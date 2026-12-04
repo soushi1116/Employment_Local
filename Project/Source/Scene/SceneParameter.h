@@ -22,5 +22,6 @@ enum SceneType
 	BATTLE,
 	RESULT,
 	DEBUG,
+	SCENE_TYPE_MAX,
 	SCENE_TYPE_NONE = -1
 };

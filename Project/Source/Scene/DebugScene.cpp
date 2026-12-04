@@ -19,7 +19,7 @@
 #include "../Event/Event.h"
 #include "../MyColor/MyColor.h"
 
-const VECTOR UI_RESULT_TEXT_POS = MyMath::Vec2D(800.0f, 200.0f);
+const VECTOR UI_RESULT_TEXT_POS = MyMath::Vec2D(800.0f, 400.0f);
 
 DebugScene::DebugScene()
 	: SceneBase()
@@ -146,11 +146,11 @@ void DebugScene::Step()
 
 			if (battleManager->IsBossWin())
 			{
-				graphPath = "Data/UI/BattleScene/BossWin.png";
+				graphPath = "Data/UI/BattleScene/BattleLose.png";
 			}
 			else if (battleManager->IsChallengerWin())
 			{
-				graphPath = "Data/UI/BattleScene/ChallengerWin.png";
+				graphPath = "Data/UI/BattleScene/BattleWin.png";
 			}
 
 			m_ResultText = RendererManager::GetInstance()->CreateUIImage(graphPath, UI_RESULT_TEXT_POS, MyMath::VecSame(1.0f), 0.0f);
