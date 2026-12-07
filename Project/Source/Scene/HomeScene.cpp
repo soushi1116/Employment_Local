@@ -40,8 +40,7 @@ void HomeScene::Start()
 {
 	SceneBase::Start();
 
-	Sound* sound = SoundManager::GetInstance()->GetSound();
-	sound->PlayBGM(BGM_HOME);
+	SoundManager::GetInstance()->GetSound()->PlayBGM(BGM_HOME);
 
 	RendererManager* rendererManager = RendererManager::GetInstance();
 
@@ -100,7 +99,7 @@ void HomeScene::Update()
 			if (currentIndex.y == 1)
 			{
 				Sound* sound = SoundManager::GetInstance()->GetSound();
-				sound->StopBGM(BGM_HOME);
+				SoundManager::GetInstance()->GetSound()->StopBGM(BGM_HOME);
 
 				SceneManager::GetInstance()->ChangeScene(MAP_SELECT);
 			}

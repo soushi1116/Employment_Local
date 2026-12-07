@@ -7,6 +7,7 @@
 #include "../FPS/FPSManager.h"
 #include "../Event/Event.h"
 #include "../Managers/RendererManager/RendererManager.h"
+#include "../Sound/SoundManager.h"
 
 #include "../Component/GameObject.h"
 #include "../Component/Component.h"
@@ -42,8 +43,7 @@ void TitleScene::Start()
 {
 	SceneBase::Start();
 
-	Sound* sound = SoundManager::GetInstance()->GetSound();
-	sound->PlayBGM(BGM_TITLE);
+	SoundManager::GetInstance()->GetSound()->PlayBGM(BGM_TITLE);
 
 	RendererManager* rendererManager = RendererManager::GetInstance();
 	auto bg = rendererManager->CreateBackGround("Data/BackGround/MissionSelectScene.png");
@@ -88,6 +88,8 @@ void TitleScene::Update()
 	if (m_SceneChangeEnd)
 	{
 		SceneManager::GetInstance()->ChangeScene(HOME);
+
+		SoundManager::GetInstance()->GetSound()->StopBGM(BGM_TITLE);
 	}
 }
 
@@ -99,7 +101,4 @@ void TitleScene::Draw()
 void TitleScene::Fin()
 {
 	SceneBase::Fin();
-
-	Sound* sound = SoundManager::GetInstance()->GetSound();
-	sound->StopBGM(BGM_TITLE);
 }

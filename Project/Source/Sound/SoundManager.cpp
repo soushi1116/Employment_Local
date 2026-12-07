@@ -1,6 +1,9 @@
 #include "DxLib.h"
 #include "SoundManager.h"
 #include "Sound.h"
+#include "../Component/GameObject.h"
+#include "../Component/AllComponents.h"
+#include "../Scene/SceneManager.h"
 
 SoundManager* SoundManager::m_Instance = nullptr;
 
@@ -32,6 +35,11 @@ void SoundManager::Fin()
 	}
 }
 
+/// <summary>
+/// バトル画面でのキャラクターのSE再生
+/// </summary>
+/// <param name="characterType">キャラクターの種類</param>
+/// <param name="actionType">アクションの種類</param>
 void SoundManager::PlayCharacterSE(CharacterType characterType, CharacterAction actionType)
 {
 	auto sound = SoundManager::GetInstance()->GetSound();

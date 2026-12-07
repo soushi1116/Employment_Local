@@ -47,6 +47,8 @@ void SceneBase::Start()
 	}
 
 	RendererManager::GetInstance()->Start();
+
+	
 }
 
 void SceneBase::Update()

@@ -142,6 +142,8 @@
     <ClCompile Include="Source\Component\AI\CharacterAI.cpp" />
     <ClCompile Include="Source\Component\Animation\Animation.cpp" />
     <ClCompile Include="Source\Component\Animation\Animator.cpp" />
+    <ClCompile Include="Source\Component\Audio\AudioListener.cpp" />
+    <ClCompile Include="Source\Component\Audio\SEPlayer.cpp" />
     <ClCompile Include="Source\Component\Bullet\Bullet.cpp" />
     <ClCompile Include="Source\Component\Camera\Camera.cpp" />
     <ClCompile Include="Source\Component\CharacterInput\CharacterInput.cpp" />
@@ -224,6 +226,8 @@
     <ClInclude Include="Source\Component\AllComponents.h" />
     <ClInclude Include="Source\Component\Animation\Animation.h" />
     <ClInclude Include="Source\Component\Animation\Animator.h" />
+    <ClInclude Include="Source\Component\Audio\AudioListener.h" />
+    <ClInclude Include="Source\Component\Audio\SEPlayer.h" />
     <ClInclude Include="Source\Component\Bullet\Bullet.h" />
     <ClInclude Include="Source\Component\Camera\Camera.h" />
     <ClInclude Include="Source\Component\CharacterInput\CharacterInput.h" />
@@ -308,7 +312,6 @@
     <ClInclude Include="Source\SkyDome\SkyDome.h" />
     <ClInclude Include="Source\Sound\Sound.h" />
     <ClInclude Include="Source\Sound\SoundManager.h" />
-    <ClInclude Include="Source\Sound\SoundParameter.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

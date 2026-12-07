@@ -4,6 +4,7 @@
 #include "../Component/AllComponents.h"
 #include "../MyEnums/MyEnums.h"
 
+class GameObject;
 class Sound;
 
 class SoundManager

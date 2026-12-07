@@ -305,9 +305,7 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterBattleU
 		characterUI.push_back(superAttackFrameObj);		
 	}
 
-	return characterUI;
-
-	
+	return characterUI;	
 }
 
 /// <summary>
@@ -331,7 +329,7 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterResultU
 		posYOffset = FRAME_POS_Y_INTERVAL * static_cast<float>(characterParam->GetIndex() - 1);
 	}
 
-	if (!characterParam->IsBoss())
+	if (characterParam->IsBoss())
 	{
 		defaultPos = VAdd(defaultPos, MyMath::Vec2D(FRAME_POS_X_INTERVAL_RESULT, posYOffset));
 	}

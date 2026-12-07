@@ -9,8 +9,8 @@
 #include "../FPS/FPSManager.h"
 #include "../Event/Event.h"
 
-const VECTOR BOSS_UI_RESULT_POS = MyMath::Vec2D(450.0f, 300.0f);
-const VECTOR CHALLENGER_UI_RESULT_POS = MyMath::Vec2D(1150.0f, 300.0f);
+const VECTOR BOSS_UI_RESULT_POS = MyMath::Vec2D(1150.0f, 300.0f);
+const VECTOR CHALLENGER_UI_RESULT_POS = MyMath::Vec2D(450.0f, 300.0f);
 
 const VECTOR RESULT_TEXT_POS = MyMath::Vec2D(800.0f, 150.0f);
 

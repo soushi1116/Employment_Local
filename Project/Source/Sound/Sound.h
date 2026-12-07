@@ -1,6 +1,6 @@
 #pragma once
 #include "DxLib.h"
-#include "SoundParameter.h"
+#include "../Component/AllComponents.h"
 
 class Sound
 {

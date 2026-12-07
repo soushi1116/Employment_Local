@@ -75,8 +75,7 @@ void BattleScene::Start()
 
 	MissionManager::CreateInstance();
 
-	Sound* sound = SoundManager::GetInstance()->GetSound();
-	sound->PlayBGM(BGM_BATTLE);
+	SoundManager::GetInstance()->GetSound()->PlayBGM(BGM_BATTLE);
 
 	MapManager* mapManager = MapManager::GetInstance();
 	BattleManager* battleManager = BattleManager::GetInstance();
@@ -202,6 +201,8 @@ void BattleScene::Update()
 			CharacterManager::GetInstance()->AddParametersForResult(characterParam);
 		}
 
+		SoundManager::GetInstance()->GetSound()->StopBGM(BGM_BATTLE);
+
 		SceneManager::GetInstance()->ChangeScene(RESULT);
 	}
 
@@ -236,9 +237,6 @@ void BattleScene::Fin()
 	CollisionManager::DeleteInstance();
 	ItemManager::DeleteInstance();
 	BulletManager::DeleteInstance();
-
-	Sound* sound = SoundManager::GetInstance()->GetSound();
-	sound->StopBGM(BGM_BATTLE);
 
 	delete m_SkyDome;
 }

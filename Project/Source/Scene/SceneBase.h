@@ -1,5 +1,4 @@
 #pragma once
-#include "../Sound/SoundParameter.h"
 #include <vector>
 #include <memory>
 #include <algorithm>

@@ -41,8 +41,7 @@ void MapSelectScene::Start()
 
 	BattleManager::CreateInstance();
 
-	Sound* sound = SoundManager::GetInstance()->GetSound();
-	sound->PlayBGM(BGM_SELECT);
+	SoundManager::GetInstance()->GetSound()->PlayBGM(BGM_SELECT);
 
 	RendererManager* rendererManager = RendererManager::GetInstance();
 
@@ -115,7 +114,9 @@ void MapSelectScene::Update()
 		{
 			Sound* sound = SoundManager::GetInstance()->GetSound();
 
-			SceneManager::GetInstance()->ChangeScene(CHARACTER_SELECT);
+			SceneManager::GetInstance()->ChangeScene(HOME);
+
+			SoundManager::GetInstance()->GetSound()->StopBGM(BGM_SELECT);
 		}
 		else
 		{

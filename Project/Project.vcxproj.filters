@@ -130,6 +130,9 @@
     <Filter Include="Source\Managers\GimmickManager">
       <UniqueIdentifier>{0d46b267-8c47-41cf-ac06-1b43dd22407a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Component\Audio">
+      <UniqueIdentifier>{2cb39022-91ca-4809-9169-3820e3520d17}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -369,6 +372,12 @@
     <ClCompile Include="Source\Component\Character\StateManager.cpp">
       <Filter>Source\Component\Character</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Component\Audio\AudioListener.cpp">
+      <Filter>Source\Component\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Component\Audio\SEPlayer.cpp">
+      <Filter>Source\Component\Audio</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Input\Input.h">
@@ -420,9 +429,6 @@
       <Filter>Source\Sound</Filter>
     </ClInclude>
     <ClInclude Include="Source\Sound\SoundManager.h">
-      <Filter>Source\Sound</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Sound\SoundParameter.h">
       <Filter>Source\Sound</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\CharacterSelectScene.h">
@@ -637,6 +643,12 @@
     </ClInclude>
     <ClInclude Include="Source\Component\Character\CharacterContext.h">
       <Filter>Source\Component\Character</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Component\Audio\AudioListener.h">
+      <Filter>Source\Component\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Component\Audio\SEPlayer.h">
+      <Filter>Source\Component\Audio</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

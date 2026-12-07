@@ -48,8 +48,7 @@ void CharacterSelectScene::Start()
 {
 	SceneBase::Start();
 
-	Sound* sound = SoundManager::GetInstance()->GetSound();
-	sound->PlayBGM(BGM_SELECT);
+	SoundManager::GetInstance()->GetSound()->PlayBGM(BGM_SELECT);
 
 	SetupCamera_Perspective(60.0f * DX_PI_F / 180.0f);
 	SetCameraNearFar(1.0f, 1000.0f);
@@ -133,9 +132,8 @@ void CharacterSelectScene::Update()
 		if (m_SceneBack)
 		{
 			Sound* sound = SoundManager::GetInstance()->GetSound();
-			sound->StopBGM(BGM_SELECT);
 
-			SceneManager::GetInstance()->ChangeScene(HOME);
+			SceneManager::GetInstance()->ChangeScene(MAP_SELECT);
 		}
 		else
 		{

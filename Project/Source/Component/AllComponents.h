@@ -2,6 +2,9 @@
 
 #include "Animation/Animator.h"
 
+#include "Audio/AudioListener.h"
+#include "Audio/SEPlayer.h"
+
 #include "Bullet/Bullet.h"
 
 #include "Camera/Camera.h"
