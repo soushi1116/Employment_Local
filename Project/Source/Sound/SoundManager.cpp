@@ -1,4 +1,4 @@
-#include "DxLib.h"
+﻿#include "DxLib.h"
 #include "SoundManager.h"
 #include "Sound.h"
 #include "../Component/GameObject.h"

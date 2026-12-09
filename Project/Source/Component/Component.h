@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <memory>
 #include "../MyEnums/MyEnums.h"
 
 class GameObject;
@@ -21,7 +22,6 @@ public:
 	virtual void Step();
 	virtual void Update();
 	virtual void Draw();
-
 
 protected:
 	GameObject* m_Owner;

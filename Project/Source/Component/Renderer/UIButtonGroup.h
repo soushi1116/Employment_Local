@@ -20,7 +20,7 @@ public:
 	void SetUp();
 
 public:
-	void AddUIButton(UIButton* button) { m_UIButtons.push_back(button); }
+	void AddUIButton(std::weak_ptr<UIButton> button) { m_UIButtons.push_back(button); }
 	void SetGroupName(ButtonGroupName name) { m_GroupName = name; }
 	void SetActive(bool active) { m_Active = active; }
 
@@ -42,7 +42,7 @@ private:
 	MyMath::VECTOR_INT m_TotalIndex;
 	MyMath::VECTOR_INT m_CurrentIndex;
 
-	std::vector<UIButton*> m_UIButtons;
+	std::vector<std::weak_ptr<UIButton>> m_UIButtons;
 	ButtonGroupName m_GroupName;
 
 	int m_FrameInterval;

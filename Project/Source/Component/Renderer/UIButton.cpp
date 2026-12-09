@@ -69,5 +69,5 @@ void UIButton::SetParent(std::weak_ptr<UIButtonGroup> parent)
 {
 	auto parentPtr = parent.lock();
 	m_ParentGroup = parentPtr;
-	parentPtr->AddUIButton(this);
+	parentPtr->AddUIButton(shared_from_this());
 }

@@ -18,4 +18,6 @@ enum Tag
 	TAG_ARROW,
 
 	TAG_UI,
+
+	TAG_HP_TEXT,
 };

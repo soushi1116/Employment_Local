@@ -8,7 +8,7 @@ class GameObject;
 class SpriteRenderer;
 class UIButtonGroup;
 
-class UIButton : public RendererBase
+class UIButton : public RendererBase, public std::enable_shared_from_this<UIButton>
 {
 public:
 	UIButton(GameObject* owner, const char* filePath);

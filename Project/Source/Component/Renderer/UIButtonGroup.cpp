@@ -31,45 +31,49 @@ void UIButtonGroup::Start()
 
 void UIButtonGroup::SetUp()
 {
-	for (auto& button : m_UIButtons)
+	for (const auto& button : m_UIButtons)
 	{
-		if (button->GetIndex().x <= m_TotalIndex.x && button->GetIndex().y <= m_TotalIndex.y)
+		const auto& buttonShared = button.lock();
+
+		if (!buttonShared) continue;
+
+		if (buttonShared->GetIndex().x <= m_TotalIndex.x && buttonShared->GetIndex().y <= m_TotalIndex.y)
 		{
-			button->SetSelectable(true);
+			buttonShared->SetSelectable(true);
 		}
 		else
 		{
-			button->SetSelectable(false);
+			buttonShared->SetSelectable(false);
 		}
 	}
 }
 
 void UIButtonGroup::Update()
 {
-	if (!m_Active)
-	{
-		for (auto& button : m_UIButtons)
-		{
-			button->SetIsSelected(false);
-		}
-		return;
-	}
-
 	if (m_FrameInterval > 0)
 	{
 		m_FrameInterval--;
 	}
 
-	for (auto& button : m_UIButtons)
+	for (const auto& button : m_UIButtons)
 	{
-		if (button->GetIndex().x == m_CurrentIndex.x && button->GetIndex().y == m_CurrentIndex.y)
+		const auto& buttonShared = button.lock();
+
+		if (!m_Active)
 		{
-			button->SetIsSelected(true);
+			buttonShared->SetIsSelected(false);
+			continue;
+		}
+
+		if (buttonShared->GetIndex().x == m_CurrentIndex.x && buttonShared->GetIndex().y == m_CurrentIndex.y)
+		{
+			buttonShared->SetIsSelected(true);
 		}
 		else
 		{
-			button->SetIsSelected(false);
+			buttonShared->SetIsSelected(false);
 		}
+
 	}
 }
 

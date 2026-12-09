@@ -13,6 +13,7 @@ const VECTOR ICON_POS_OFFSET_BATTLE = MyMath::Vec2D(100.0f, 0.0f);
 const VECTOR NAME_POS_OFFSET_BATTLE = MyMath::Vec2D(-130.0f, -30.0f);
 const VECTOR HP_BAR_POS_OFFSET = MyMath::Vec2D(-50.0f, 30.0f);
 const VECTOR HP_GAUGE_POS_OFFSET = MyMath::Vec2D(-102.0f, -51.0f);
+const VECTOR HP_TEXT_POS_OFFSET = MyMath::Vec2D(0.0f, 50.0f);
 constexpr float FRAME_POS_X_INTERVAL_RESULT = 700.0f;
 constexpr float FRAME_POS_Y_INTERVAL = 150.0f;
 
@@ -288,6 +289,12 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterBattleU
 
 	if (characterParam->IsPlayer())
 	{
+		// HPテキスト生成
+		VECTOR hpTextPos = VAdd(hpBarPos, HP_TEXT_POS_OFFSET);
+		auto hpTextObj = CreateUIText(hpTextPos, COLOR_WHITE, TIMER_TEXT, "0 / 0");
+		hpTextObj->AddTag(TAG_HP_TEXT);
+		characterUI.push_back(hpTextObj);
+
 		// スキルゲージ生成
 		auto skillGaugeObj = CreateGauge("Data/UI/BattleScene/SkillGauge.png", CHARACTER_SKILL_GAUGE, SKILL_UI_POS, MyMath::VecSame(1.0f), 0.0f, characterParam);
 		characterUI.push_back(skillGaugeObj);
