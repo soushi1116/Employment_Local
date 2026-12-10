@@ -36,7 +36,12 @@ void SceneManager::Init()
 	m_StateFunc[LOOP] = &SceneManager::LoopScene;
 	m_StateFunc[FIN] = &SceneManager::FinScene;
 
+#ifdef _DEBUG
 	CreateScene(DEBUG);
+#else
+	CreateScene(TITLE);
+#endif // _DEBUG
+
 	m_State = INIT;
 }
 

@@ -30,7 +30,7 @@ const VECTOR ICON_POS_OFFSET_RESULT = MyMath::Vec2D(120.0f, 0.0f);
 const VECTOR NAME_POS_OFFSET_RESULT = MyMath::Vec2D(-180.0f, -30.0f);
 
 const VECTOR PLAYER_DAMAGE_TEXT_POS = MyMath::Vec2D(120.0f, 850.0f);
-const VECTOR BOSS_DAMAGE_TEXT_POS = MyMath::Vec2D(1350.0f, 850.0f);
+const VECTOR BOSS_DAMAGE_TEXT_POS = MyMath::Vec2D(1340.0f, 850.0f);
 
 RendererManager* RendererManager::m_Instance = nullptr;
 
@@ -329,20 +329,10 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterResultU
 	std::vector<std::shared_ptr<GameObject>> characterUI;
 
 	VECTOR defaultPos = RESULT_UI_DEFAULT_POS;
-	float posYOffset = 0.0f;
-
-	if (!bossUICreated)
-	{
-		posYOffset = FRAME_POS_Y_INTERVAL * static_cast<float>(characterParam->GetIndex());
-	}
-	else
-	{
-		posYOffset = FRAME_POS_Y_INTERVAL * static_cast<float>(characterParam->GetIndex() - 1);
-	}
 
 	if (characterParam->IsBoss())
 	{
-		defaultPos = VAdd(defaultPos, MyMath::Vec2D(FRAME_POS_X_INTERVAL_RESULT, posYOffset));
+		defaultPos = VAdd(defaultPos, MyMath::VecX(FRAME_POS_X_INTERVAL_RESULT));
 	}
 
 	// ÉtÉåÅ[ÉÄê∂ê¨

@@ -123,6 +123,8 @@ void CollisionManager::CheckCharacterItem()
 
 		for (const auto& item : items)
 		{
+			if (!item->IsActive()) continue;
+
 			auto itemColl = item->GetComponent<Physics3D>()->GetCollision<SphereCollision>()->GetSphereCollData();
 
 			SphereSphereResult result = CollisionSphereSphere(characterColl, itemColl);

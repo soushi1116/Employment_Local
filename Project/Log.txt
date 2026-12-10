@@ -5,171 +5,372 @@
 2:		ＤＸライブラリ Ver3.25a
 2:		論理プロセッサの数 : 16
 2:		ＯＳ  Windows11 ( Build 26300  )
-106:		現時点のＣＰＵ動作速度：大体2.88GHz
-107:		ＭＭＸ命令を使用します
-107:		ＳＳＥ命令が使用可能です
-107:		ＳＳＥ２命令が使用可能です
-108:		ＣＰＵベンダ：GenuineIntel
-109:		ＣＰＵ名：13th Gen Intel(R) Core(TM) i7-13620H
-109:	ＣＯＭの初期化... 成功
-114:	非同期読み込み処理の初期化...成功
-115:	ファイルアクセス処理の初期化...成功
-116:	メモリ総量:16087.50MB  空きメモリ領域:3278.47MB 
-116:	タイマーの精度を検査します
-116:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
-117:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
-117:	 
-118:	ソフトの二重起動検査... 二重起動はされていませんでした
-118:	ウインドウクラスを登録します... 登録に成功しました
-119:	ウインドウモード起動用のウインドウを作成します
-119:	ディスプレイ情報のセットアップ開始
-120:		モニターの数：1  ディスプレイデバイスの数：8
-120:		No.0  モニター名：\\.\DISPLAY1　1920x1200　32bit　144Hz  144x144dpi
-125:	ディスプレイ情報のセットアップ完了
-125:	ウインドウ矩形 ( 138, 77 )-( 1760, 1033 )
-127:	ウインドウの作成に成功しました
-128:	ウインドウを表示します
-146:	ＩＭＥを無効にしました
-147:	ウインドウスタイルをウインドウモード用に変更します... 完了
-173:	XInput DLL の読み込み中... 成功
-176:	DirectInput関係初期化処理
-178:		DirectInput8 の取得を試みます...成功
-232:			引き続き初期化処理... 初期化成功
-234:		ジョイパッドの初期化... 
-235:			XInput 対応コントローラーのチェックを開始します
-235:				XInput 対応コントローラー No.0 をチェック
-239:				XInput 対応コントローラー No.0 の接続を確認しました
-239:				XInput 対応コントローラー No.0 を入力ナンバー 0 で登録します
-240:				XInput 対応コントローラー No.1 をチェック
-240:				XInput 対応コントローラー No.1 の接続は確認できませんでした
-241:				XInput 対応コントローラー No.2 をチェック
-241:				XInput 対応コントローラー No.2 の接続は確認できませんでした
-241:				XInput 対応コントローラー No.3 をチェック
-242:				XInput 対応コントローラー No.3 の接続は確認できませんでした
-242:			XInput 対応コントローラーのチェック完了
-242:			DirectInput 対応ジョイパッドの列挙を開始します
-302:				DirectInput 対応入力装置を検出しました
-302:						Device Product GUID  : c21d046d,0000,0000,00,00,50,49,44,56,49,44
-303:						Device Instance GUID : 368e6c20,ef58,11f1,80,02,44,45,53,54,00,00
-303:					DirectInputDevice8 の作成... 成功
-304:					DirectInputDevice の情報を取得します... 成功
-305:						Device Product Name  : Controller (Gamepad F310)
-305:						Device Instance Name : Controller (Gamepad F310)
-305:					検出した DirectInput 対応入力装置が Xbox360コントローラーか確認... 不一致
-306:					検出した DirectInput 対応入力装置が XboxOneコントローラーか確認... 不一致
-306:					検出した DirectInput 対応入力装置が XInput 対応コントローラーか確認... 一致
-1059:				検出した DirectInput 対応入力装置の初期化を中断します
-1067:			DirectInput 対応ジョイパッドの列挙終了
-1067:		ジョイパッドの初期化は正常に終了しました
-1068:		マウスデバイスの初期化... 初期化成功
-1068:		キーボードデバイスの初期化... 初期化成功
-1071:	DirectInput 関連の初期化は正常に終了しました
-1074:	WASAPI の初期化を行います
-1078:		デバイス名 : スピーカー (Realtek(R) Audio)
-1115:		デフォルト遅延時間 : 10.000 ms
-1116:		最小遅延時間       : 3.000 ms
-1116:		遅延時間           : 10.000 ms
-1117:		チャンネル数  　   : 2 ch
-1117:		量子化ビット深度   : 32 bit
-1117:		有効ビット深度　   : 32 bit
-1117:		サンプリングレート : 48000 Hz
-1117:		データ形式         : 浮動小数点型
-1979:		動作モード         : 共有モード
-1979:	WASAPI の初期化は正常に終了しました
-1985:	d3d11.dll の読み込み.... 成功
-1987:	dxgi.dll の読み込み.... 成功
-1988:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
-1988:	IDXGIFactory2 を作成します.... 成功
-2005:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
-2006:	IDXGIAdapter を列挙
-2006:		Adapter No.0 Desc:NVIDIA GeForce RTX 3050 6GB Laptop GPU  VRAM:6002MB
-2006:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1200 )
-2007:		Adapter No.1 Desc:Intel(R) UHD Graphics  VRAM:128MB
-2007:		Adapter No.2 Desc:Microsoft Basic Render Driver  VRAM:0MB
-2007:	API D3D11CreateDevice のアドレスを取得します.... 成功
-2008:	IDXGIAdapter を取得します.... 成功
-2008:	IDXGIAdapter1 を取得します.... 成功
-2009:	IDXGIAdapter2 を取得します.... 成功
-2009:	IDXGIAdapter3 を取得します.... 成功
-2009:	IDXGIAdapter4 を取得します.... 成功
-2010:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
-2010:	ID3D11Device オブジェクトを取得します.... 成功
-2129:	IDXGIDevice1 を取得します.... 成功
-2130:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
-2130:	[ウインドウモード 1600x900 ( 160, 131 )-( 1760, 1031 )]
-2130:	IDXGISwapChain2 を作成します.... 成功
-2131:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
-2131:	IDXGIOutput を取得します.... 成功
-2132:	Graphics Device:NVIDIA GeForce RTX 3050 6GB Laptop GPU
-2132:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-2132:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
-2133:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
-2133:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
-2133:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-2133:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-2133:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
-2134:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-2134:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
-2134:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-2134:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
-2135:	ＤＸＴ２テクスチャフォーマットは使えません
-2135:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
-2135:	ＤＸＴ４テクスチャフォーマットは使えません
-2135:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
-2135:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
-2136:	BC7_UNORM_SRGB テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM_SRGB です
-2136:	ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
-2136:	ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
-2136:	ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-2136:	１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-2137:	１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-2137:	１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-2137:	１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
-2137:	２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
-2137:	２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-2138:	２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-2138:	２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-2138:	描画用 16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-2138:	描画用 32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-2139:	描画用アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-2139:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
-2139:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
-2139:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-2139:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-2140:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-2140:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-2140:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
-2140:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
-2140:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-2141:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-2141:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-2141:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
-2141:	同時にレンダリングできるバッファの数:8
-2141:	最大テクスチャサイズ　幅:16384 高さ:16384
-2142:	標準描画用の頂点バッファの作成.... 成功
-2143:	シェーダーコード関係の初期化.... 成功
-2151:	各種シェーダー用定数バッファの作成.... 成功
-2153:	各種 ID3D11InputLayout の作成.... 成功
-2163:	画像の単純転送処理の初期化... 成功
-2163:	深度バッファを作成します.... 成功
-2167:	フォントの初期化を行います
-2169:	フォントの初期化は正常に終了しました
-2225:	文字コードバッファの初期化を行います... 完了しました
-2234:ＤＸライブラリの初期化処理終了
-20691:フォントの初期化を行います
-20696:フォントの初期化は正常に終了しました
-20740:d3d11.dll の解放 1
-20741:dxgi.dll の解放 1
-20741:Direct3D11 のオブジェクト数を出力
-20742:Direct3D11 のオブジェクト合計数 : 0
-20746:DirectInput 関連の終了処理... 完了
-20746:サウンド関連の終了処理... 完了
-20761:ウィンドウ関連の終了処理... ウインドウを閉じようとしています
-20766:ウインドウが破棄されようとしています
-20767:ソフトを終了する準備が整いました
-20838:完了
-20839:ＣＯＭを終了... 完了
-20839:
-20839:Alloc memory dump
-20839:	Total size:0(0.000kb)  Alloc num:0
-20840:
+103:		現時点のＣＰＵ動作速度：大体2.93GHz
+103:		ＭＭＸ命令を使用します
+103:		ＳＳＥ命令が使用可能です
+103:		ＳＳＥ２命令が使用可能です
+103:		ＣＰＵベンダ：GenuineIntel
+104:		ＣＰＵ名：13th Gen Intel(R) Core(TM) i7-13620H
+104:	ＣＯＭの初期化... 成功
+107:	非同期読み込み処理の初期化...成功
+107:	ファイルアクセス処理の初期化...成功
+111:	メモリ総量:16087.50MB  空きメモリ領域:3521.88MB 
+111:	タイマーの精度を検査します
+112:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
+112:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
+112:	 
+112:	ソフトの二重起動検査... 二重起動はされていませんでした
+113:	ウインドウクラスを登録します... 登録に成功しました
+113:	ウインドウモード起動用のウインドウを作成します
+113:	ディスプレイ情報のセットアップ開始
+114:		モニターの数：1  ディスプレイデバイスの数：8
+114:		No.0  モニター名：\\.\DISPLAY1　1920x1200　32bit　144Hz  144x144dpi
+119:	ディスプレイ情報のセットアップ完了
+120:	ウインドウ矩形 ( 138, 77 )-( 1760, 1033 )
+122:	ウインドウの作成に成功しました
+122:	ウインドウを表示します
+136:	ＩＭＥを無効にしました
+137:	ウインドウスタイルをウインドウモード用に変更します... 完了
+158:	XInput DLL の読み込み中... 成功
+159:	DirectInput関係初期化処理
+159:		DirectInput8 の取得を試みます...成功
+169:			引き続き初期化処理... 初期化成功
+170:		ジョイパッドの初期化... 
+170:			XInput 対応コントローラーのチェックを開始します
+170:				XInput 対応コントローラー No.0 をチェック
+172:				XInput 対応コントローラー No.0 の接続を確認しました
+172:				XInput 対応コントローラー No.0 を入力ナンバー 0 で登録します
+172:				XInput 対応コントローラー No.1 をチェック
+173:				XInput 対応コントローラー No.1 の接続は確認できませんでした
+173:				XInput 対応コントローラー No.2 をチェック
+173:				XInput 対応コントローラー No.2 の接続は確認できませんでした
+173:				XInput 対応コントローラー No.3 をチェック
+174:				XInput 対応コントローラー No.3 の接続は確認できませんでした
+174:			XInput 対応コントローラーのチェック完了
+174:			DirectInput 対応ジョイパッドの列挙を開始します
+196:				DirectInput 対応入力装置を検出しました
+196:						Device Product GUID  : c21d046d,0000,0000,00,00,50,49,44,56,49,44
+197:						Device Instance GUID : 368e6c20,ef58,11f1,80,02,44,45,53,54,00,00
+197:					DirectInputDevice8 の作成... 成功
+197:					DirectInputDevice の情報を取得します... 成功
+198:						Device Product Name  : Controller (Gamepad F310)
+198:						Device Instance Name : Controller (Gamepad F310)
+198:					検出した DirectInput 対応入力装置が Xbox360コントローラーか確認... 不一致
+198:					検出した DirectInput 対応入力装置が XboxOneコントローラーか確認... 不一致
+198:					検出した DirectInput 対応入力装置が XInput 対応コントローラーか確認... 一致
+467:				検出した DirectInput 対応入力装置の初期化を中断します
+475:			DirectInput 対応ジョイパッドの列挙終了
+475:		ジョイパッドの初期化は正常に終了しました
+475:		マウスデバイスの初期化... 初期化成功
+476:		キーボードデバイスの初期化... 初期化成功
+477:	DirectInput 関連の初期化は正常に終了しました
+479:	WASAPI の初期化を行います
+481:		デバイス名 : スピーカー (Realtek(R) Audio)
+536:		デフォルト遅延時間 : 10.000 ms
+536:		最小遅延時間       : 3.000 ms
+536:		遅延時間           : 10.000 ms
+537:		チャンネル数  　   : 2 ch
+537:		量子化ビット深度   : 32 bit
+537:		有効ビット深度　   : 32 bit
+537:		サンプリングレート : 48000 Hz
+537:		データ形式         : 浮動小数点型
+1403:		動作モード         : 共有モード
+1403:	WASAPI の初期化は正常に終了しました
+1405:	d3d11.dll の読み込み.... 成功
+1406:	dxgi.dll の読み込み.... 成功
+1406:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
+1406:	IDXGIFactory2 を作成します.... 成功
+1419:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
+1419:	IDXGIAdapter を列挙
+1419:		Adapter No.0 Desc:NVIDIA GeForce RTX 3050 6GB Laptop GPU  VRAM:6002MB
+1419:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1200 )
+1419:		Adapter No.1 Desc:Intel(R) UHD Graphics  VRAM:128MB
+1420:		Adapter No.2 Desc:Microsoft Basic Render Driver  VRAM:0MB
+1420:	API D3D11CreateDevice のアドレスを取得します.... 成功
+1420:	IDXGIAdapter を取得します.... 成功
+1420:	IDXGIAdapter1 を取得します.... 成功
+1420:	IDXGIAdapter2 を取得します.... 成功
+1421:	IDXGIAdapter3 を取得します.... 成功
+1421:	IDXGIAdapter4 を取得します.... 成功
+1421:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
+1421:	ID3D11Device オブジェクトを取得します.... 成功
+1534:	IDXGIDevice1 を取得します.... 成功
+1534:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
+1534:	[ウインドウモード 1600x900 ( 160, 131 )-( 1760, 1031 )]
+1534:	IDXGISwapChain2 を作成します.... 成功
+1535:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
+1535:	IDXGIOutput を取得します.... 成功
+1535:	Graphics Device:NVIDIA GeForce RTX 3050 6GB Laptop GPU
+1535:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+1535:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
+1535:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
+1536:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
+1536:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+1536:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+1536:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
+1536:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+1536:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
+1536:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+1536:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
+1536:	ＤＸＴ２テクスチャフォーマットは使えません
+1536:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
+1536:	ＤＸＴ４テクスチャフォーマットは使えません
+1536:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
+1537:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
+1537:	BC7_UNORM_SRGB テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM_SRGB です
+1537:	ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
+1537:	ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
+1537:	ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
+1537:	１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+1537:	１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+1537:	１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+1538:	１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+1538:	２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
+1538:	２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
+1538:	２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+1538:	２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+1538:	描画用 16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+1538:	描画用 32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+1538:	描画用アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+1539:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
+1539:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
+1539:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
+1539:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+1539:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+1539:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+1539:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+1539:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
+1539:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
+1539:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+1539:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+1540:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
+1540:	同時にレンダリングできるバッファの数:8
+1540:	最大テクスチャサイズ　幅:16384 高さ:16384
+1540:	標準描画用の頂点バッファの作成.... 成功
+1540:	シェーダーコード関係の初期化.... 成功
+1546:	各種シェーダー用定数バッファの作成.... 成功
+1546:	各種 ID3D11InputLayout の作成.... 成功
+1556:	画像の単純転送処理の初期化... 成功
+1556:	深度バッファを作成します.... 成功
+1558:	フォントの初期化を行います
+1560:	フォントの初期化は正常に終了しました
+1611:	文字コードバッファの初期化を行います... 完了しました
+1620:ＤＸライブラリの初期化処理終了
+44392:フォントの初期化を行います
+44392:フォントの初期化は正常に終了しました
+44430:d3d11.dll の解放 1
+44430:dxgi.dll の解放 1
+44430:Direct3D11 のオブジェクト数を出力
+44431:Direct3D11 のオブジェクト合計数 : 0
+44431:DirectInput 関連の終了処理... 完了
+44432:サウンド関連の終了処理... 完了
+44443:ウィンドウ関連の終了処理... ウインドウを閉じようとしています
+44448:ウインドウが破棄されようとしています
+44449:ソフトを終了する準備が整いました
+44523:完了
+44525:ＣＯＭを終了... 完了
+44526:
+44527:Alloc memory dump
+44528:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5859   addr:0000022db9df0650  data:[01 00 00 00 00 00 c8 c2 e0 7f 31 be 7c e3 b4 c1]
+44529:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5869   addr:0000022db9e09d30  data:[01 00 00 00 00 00 c8 c2 70 f3 20 be 76 ec b7 c1]
+44530:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5879   addr:0000022db9e23410  data:[01 00 00 00 00 00 c8 c2 d0 ef 0f be 4a e9 ba c1]
+44532:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5889   addr:0000022db9e3caf0  data:[01 00 00 00 00 00 c8 c2 e0 de fc bd 78 d9 bd c1]
+44533:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5899   addr:0000022db9e561d0  data:[01 00 00 00 00 00 c8 c2 80 d9 d8 bd 76 bc c0 c1]
+44534:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5909   addr:0000022db9e6f8b0  data:[01 00 00 00 00 00 c8 c2 c0 c4 b3 bd a6 91 c3 c1]
+44535:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5919   addr:0000022db9e88f90  data:[01 00 00 00 00 00 c8 c2 80 94 8d bd 75 58 c6 c1]
+44536:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5929   addr:0000022db9ea2670  data:[01 00 00 00 00 00 c8 c2 c0 75 4c bd 30 10 c9 c1]
+44537:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5939   addr:0000022db9ebbd50  data:[01 00 00 00 00 00 c8 c2 80 ad f6 bc 2a b8 cb c1]
+44538:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5949   addr:0000022db9ed5430  data:[01 00 00 00 00 00 c8 c2 00 ae 1e bc a6 4f ce c1]
+44538:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5959   addr:0000022db9eeeb10  data:[01 00 00 00 00 00 c8 c2 00 9e 3a 3c d8 d5 d0 c1]
+44539:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5969   addr:0000022db9f081f0  data:[01 00 00 00 fe ff c7 c2 40 c5 07 3d ea 49 d3 c1]
+44540:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5979   addr:0000022db9f218d0  data:[01 00 00 00 01 00 c8 c2 c0 cf 63 3d fc aa d5 c1]
+44541:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5989   addr:0000022db9f3afb0  data:[01 00 00 00 00 00 c8 c2 e0 76 a1 3d 12 f8 d7 c1]
+44542:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5999   addr:0000022db9f54690  data:[01 00 00 00 01 00 c8 c2 e0 a3 d2 3d 32 30 da c1]
+44543:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6009   addr:0000022db9f6dd70  data:[01 00 00 00 00 00 c8 c2 a0 c1 02 3e 38 52 dc c1]
+44544:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6019   addr:0000022db9f87450  data:[01 00 00 00 00 00 c8 c2 70 16 1d 3e 08 5d de c1]
+44545:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6029   addr:0000022db9fa0b30  data:[01 00 00 00 00 00 c8 c2 70 5c 38 3e 58 4f e0 c1]
+44546:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6039   addr:0000022db9fba210  data:[01 00 00 00 00 00 c8 c2 30 a1 54 3e d8 27 e2 c1]
+44547:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6049   addr:0000022db9fd38f0  data:[01 00 00 00 01 00 c8 c2 20 f2 71 3e 16 e5 e3 c1]
+44549:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6059   addr:0000022db9fecfd0  data:[01 00 00 00 01 00 c8 c2 b0 2f 88 3e 83 85 e5 c1]
+44550:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6069   addr:0000022dba0066b0  data:[01 00 00 00 02 00 c8 c2 48 fc 97 3e 7a 07 e7 c1]
+44552:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6079   addr:0000022dba01fd90  data:[01 00 00 00 00 00 c8 c2 e8 67 a8 3e 26 69 e8 c1]
+44553:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6089   addr:0000022dba039470  data:[01 00 00 00 00 00 c8 c2 20 7c b9 3e a0 a8 e9 c1]
+44554:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6099   addr:0000022dba052b50  data:[01 00 00 00 00 00 c8 c2 30 43 cb 3e cb c3 ea c1]
+44555:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6109   addr:0000022dba06c230  data:[01 00 00 00 00 00 c8 c2 60 c8 dd 3e 60 b8 eb c1]
+44556:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6119   addr:0000022dba085910  data:[01 00 00 00 00 00 c8 c2 e8 17 f1 3e e8 83 ec c1]
+44556:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6129   addr:0000022dba09eff0  data:[01 00 00 00 00 00 c8 c2 70 9f 02 3f b2 23 ed c1]
+44558:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6139   addr:0000022dba0b86d0  data:[01 00 00 00 00 00 c8 c2 ee 25 0d 3f d2 94 ed c1]
+44559:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6149   addr:0000022dba0d1db0  data:[01 00 00 00 00 00 c8 c2 28 27 18 3f 19 d4 ed c1]
+44560:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6159   addr:0000022dba0eb490  data:[01 00 00 00 01 00 c8 c2 d4 ab 23 3f 08 de ed c1]
+44561:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6169   addr:0000022dba104b70  data:[01 00 00 00 01 00 c8 c2 58 bd 2f 3f cc ae ed c1]
+44562:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6179   addr:0000022dba11e250  data:[01 00 00 00 00 00 c8 c2 04 66 3c 3f 36 42 ed c1]
+44563:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6189   addr:0000022dba137930  data:[01 00 00 00 00 00 c8 c2 38 b1 49 3f a4 93 ec c1]
+44564:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6199   addr:0000022dba151010  data:[01 00 00 00 01 00 c8 c2 76 ab 57 3f 06 9e eb c1]
+44565:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6209   addr:0000022dba16a6f0  data:[01 00 00 00 00 00 c8 c2 a0 62 66 3f b2 5b ea c1]
+44566:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6219   addr:0000022dba183dd0  data:[01 00 00 00 01 00 c8 c2 1c e6 75 3f 51 94 e6 c1]
+44567:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6229   addr:0000022dba19d4b0  data:[01 00 00 00 00 00 c8 c2 d7 1f 83 3f 98 fc e1 c1]
+44568:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6239   addr:0000022dba1b6b90  data:[01 00 00 00 ff ff c7 c2 ac c0 8b 3f e2 f3 dc c1]
+44568:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6249   addr:0000022dba1d0270  data:[01 00 00 00 00 00 c8 c2 b8 df 94 3f 67 70 d7 c1]
+44570:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6259   addr:0000022dba1e9950  data:[01 00 00 00 00 00 c8 c2 46 88 9e 3f 32 67 d1 c1]
+44571:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6269   addr:0000022dba203030  data:[01 00 00 00 00 00 c8 c2 05 c7 a8 3f f2 cb ca c1]
+44572:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6279   addr:0000022dba21c710  data:[01 00 00 00 00 00 c8 c2 52 aa b3 3f c7 90 c3 c1]
+44573:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6289   addr:0000022dba235df0  data:[01 00 00 00 00 00 c8 c2 62 42 bf 3f ed a5 bb c1]
+44574:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6299   addr:0000022dba24f4d0  data:[01 00 00 00 00 00 c8 c2 98 a1 cb 3f 9a f9 b2 c1]
+44575:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:6309   addr:0000022dba268bb0  data:[01 00 00 00 00 00 c8 c2 f3 dc d8 3f 6e 77 a9 c1]
+44576:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6767   addr:0000022dba282290  data:[01 00 00 00 fe ff c7 c2 f4 f7 47 c0 dc ef c1 c2]
+44576:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6785   addr:0000022dba29b970  data:[01 00 00 00 00 00 3e c3 f0 44 a0 3f a8 09 04 43]
+44577:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6791   addr:0000022dba2e2b20  data:[01 00 00 00 00 00 c8 c2 60 0a 15 40 d4 d5 f4 41]
+44578:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6793   addr:0000022dba2fc200  data:[01 00 00 00 00 00 c8 c2 f1 cd 20 40 a8 8c 03 c2]
+44579:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6797   addr:0000022dba3158e0  data:[01 00 00 00 00 00 a0 c2 c1 a4 00 40 00 b0 e1 41]
+44580:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6799   addr:0000022dba32efc0  data:[01 00 00 00 00 00 c8 c2 fc bb 2c 40 d1 28 f6 c1]
+44582:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6803   addr:0000022dba3486a0  data:[01 00 00 00 ff ff 9f c1 0d 50 e6 3f c8 f7 a0 42]
+44583:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6805   addr:0000022dba361d80  data:[01 00 00 00 00 00 c8 c2 eb a8 2f 40 e0 ef b7 c1]
+44584:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6807   addr:0000022dba37b460  data:[01 00 00 00 ff ff c7 42 cb 90 96 3f 3d 29 95 42]
+44585:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6809   addr:0000022dba394b40  data:[01 00 00 00 00 00 c8 c2 77 ff 35 c0 ab b0 ba c2]
+44586:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6823   addr:0000022dba3ae220  data:[01 00 00 00 01 00 c8 c2 14 b3 25 c0 65 4a b4 c2]
+44587:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6837   addr:0000022dba3c7900  data:[01 00 00 00 00 00 c8 c2 cf 03 17 c0 00 a8 ae c2]
+44588:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6851   addr:0000022dba3e0fe0  data:[01 00 00 00 00 00 c8 c2 a6 ab 09 c0 4c a3 a9 c2]
+44589:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6865   addr:0000022dba3fa6c0  data:[01 00 00 00 00 00 c8 c2 1a 11 fb bf 8a 32 a5 c2]
+44590:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6879   addr:0000022dba413da0  data:[01 00 00 00 00 00 c8 c2 3c e5 e4 bf 82 3f a1 c2]
+44591:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6893   addr:0000022dba42d480  data:[01 00 00 00 01 00 c8 c2 21 91 d0 bf 9d ba 9d c2]
+44592:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6907   addr:0000022dba446b60  data:[01 00 00 00 00 00 c8 c2 7b 90 bd bf d9 85 9a c2]
+44593:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6921   addr:0000022dba460240  data:[01 00 00 00 01 00 c8 c2 14 c3 ab bf a7 9b 97 c2]
+44593:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6935   addr:0000022dba479920  data:[01 00 00 00 ff ff c7 c2 36 4f 9b bf d4 03 95 c2]
+44594:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6949   addr:0000022dba493000  data:[01 00 00 00 00 00 c8 c2 3a d1 8b bf bc a3 92 c2]
+44595:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6963   addr:0000022dba4ac6e0  data:[01 00 00 00 01 00 c8 c2 e4 dc 7a bf 8f 8b 90 c2]
+44596:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6977   addr:0000022dba4c5dc0  data:[01 00 00 00 00 00 c8 c2 ac fa 5f bf 85 a8 8e c2]
+44597:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:6991   addr:0000022dba4df4a0  data:[01 00 00 00 01 00 c8 c2 cc cd 46 bf be f8 8c c2]
+44598:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7005   addr:0000022dba4f8b80  data:[01 00 00 00 ff ff c7 c2 d9 2d 2f bf 78 77 8b c2]
+44598:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7019   addr:0000022dba512260  data:[01 00 00 00 00 00 c8 c2 3a f7 18 bf 8d 20 8a c2]
+44599:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7033   addr:0000022dba52b940  data:[01 00 00 00 00 00 c8 c2 8c 0a 04 bf 4c f0 88 c2]
+44600:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7047   addr:0000022dba545020  data:[01 00 00 00 00 00 c8 c2 a3 97 e0 be 6f e3 87 c2]
+44601:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7061   addr:0000022dba55e700  data:[01 00 00 00 01 00 c8 c2 91 44 bb be 0e f7 86 c2]
+44602:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7075   addr:0000022dba577de0  data:[01 00 00 00 00 00 c8 c2 61 ef 97 be 8e 28 86 c2]
+44603:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7089   addr:0000022dba5914c0  data:[01 00 00 00 ff ff c7 c2 a8 e0 6c be 9d 75 85 c2]
+44604:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7103   addr:0000022dba5aaba0  data:[01 00 00 00 00 00 c8 c2 d2 47 2d be 20 dc 84 c2]
+44605:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7117   addr:0000022d97c919c0  data:[01 00 00 00 01 00 c8 c2 88 a6 e1 bd 37 5a 84 c2]
+44606:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7131   addr:0000022d97cab0a0  data:[01 00 00 00 01 00 c8 c2 f0 23 5d bd 2b ee 83 c2]
+44607:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7145   addr:0000022d97cc4780  data:[01 00 00 00 01 00 c8 c2 00 b0 e8 b9 70 96 83 c2]
+44609:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7159   addr:0000022d97cdde60  data:[01 00 00 00 00 00 c8 c2 d0 69 4f 3d a0 51 83 c2]
+44610:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7173   addr:0000022d97cf7540  data:[01 00 00 00 fe ff c7 c2 60 9e cb 3d 76 1e 83 c2]
+44611:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7187   addr:0000022d97d10c20  data:[01 00 00 00 01 00 c8 c2 98 91 15 3e c8 fb 82 c2]
+44612:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7201   addr:0000022d97d2a300  data:[01 00 00 00 00 00 c8 c2 b0 45 43 3e 82 e8 82 c2]
+44613:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20097  file:\Main\DxModel.cpp           line:32010   ID:7215   addr:0000022d97d439e0  data:[01 00 00 00 01 00 c8 c2 c4 0c 6f 3e af e3 82 c2]
+44614:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7229   addr:0000022d97d5d0c0  data:[01 00 00 00 01 00 c8 c2 d6 82 8c 3e 67 ec 82 c2]
+44615:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7243   addr:0000022d97d767a0  data:[01 00 00 00 00 00 c8 c2 0e a6 a0 3e d9 01 83 c2]
+44616:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7257   addr:0000022d97d8fe80  data:[01 00 00 00 01 00 c8 c2 06 fd b3 3e 44 23 83 c2]
+44617:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7271   addr:0000022d97da9560  data:[01 00 00 00 ff ff c7 c2 a8 93 c6 3e f3 4f 83 c2]
+44618:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7285   addr:0000022d97dc2c40  data:[01 00 00 00 00 00 c8 c2 d4 74 d8 3e 44 87 83 c2]
+44619:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7299   addr:0000022d97ddc320  data:[01 00 00 00 00 00 c8 c2 e8 aa e9 3e 9d c8 83 c2]
+44620:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7313   addr:0000022d97df5a00  data:[01 00 00 00 ff ff c7 c2 2e 3f fa 3e 71 13 84 c2]
+44621:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7327   addr:0000022d97e0f0e0  data:[01 00 00 00 00 00 c8 c2 39 1d 05 3f 3c 67 84 c2]
+44621:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7341   addr:0000022d97e287c0  data:[01 00 00 00 ff ff c7 c2 33 15 0d 3f 0e b2 84 c2]
+44623:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7355   addr:0000022d97e41ea0  data:[01 00 00 00 01 00 c8 c2 b3 a2 13 3f 22 0d 85 c2]
+44624:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7369   addr:0000022d97e5b580  data:[01 00 00 00 00 00 c8 c2 9d 82 18 3f 21 71 85 c2]
+44625:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7383   addr:0000022d97e74c60  data:[01 00 00 00 00 00 c8 c2 19 c2 1a 3f 2e 17 86 c2]
+44625:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7397   addr:0000022d97e8e340  data:[01 00 00 00 00 00 c8 c2 90 55 1b 3f c4 e4 86 c2]
+44627:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7411   addr:0000022d97ea7a20  data:[01 00 00 00 01 00 c8 c2 fc 06 1c 3f 4a c2 87 c2]
+44628:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7425   addr:0000022d97ec1100  data:[01 00 00 00 01 00 c8 c2 47 b6 1c 3f 82 a6 88 c2]
+44628:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7439   addr:0000022d97eda7e0  data:[01 00 00 00 ff ff c7 c2 7c 63 1d 3f 23 8b 89 c2]
+44630:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7453   addr:0000022d97ef3ec0  data:[01 00 00 00 ff ff c7 c2 20 93 1d 3f 17 76 8a c2]
+44631:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7467   addr:0000022d97f0d5a0  data:[01 00 00 00 00 00 c8 c2 dd 79 1b 3f f8 8d 8b c2]
+44632:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7481   addr:0000022d97f26c80  data:[01 00 00 00 00 00 c8 c2 5c b8 17 3f 73 c1 8c c2]
+44633:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7495   addr:0000022d97f40360  data:[01 00 00 00 ff ff c7 c2 30 54 12 3f a2 16 8e c2]
+44634:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7509   addr:0000022d97f59a40  data:[01 00 00 00 00 00 c8 c2 ea 45 0b 3f 5a 7c 8f c2]
+44635:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7523   addr:0000022d97f73120  data:[01 00 00 00 00 00 c8 c2 76 9e 02 3f 22 02 91 c2]
+44636:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7537   addr:0000022d97f8c800  data:[01 00 00 00 01 00 c8 c2 e2 ae f2 3e a9 88 92 c2]
+44637:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7551   addr:0000022d97fa5ee0  data:[01 00 00 00 01 00 c8 c2 59 1d de 3e 06 1a 94 c2]
+44638:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7565   addr:0000022d97fbf5c0  data:[01 00 00 00 00 00 c8 c2 d2 da c7 3e d6 ba 95 c2]
+44639:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7579   addr:0000022d97fd8ca0  data:[01 00 00 00 01 00 c8 c2 69 6c b0 3e 11 5e 97 c2]
+44641:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7593   addr:0000022d97ff2380  data:[01 00 00 00 00 00 c8 c2 2e 53 98 3e 32 f4 98 c2]
+44642:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7607   addr:0000022d9800ba60  data:[01 00 00 00 ff ff c7 c2 68 0f 7f 3e 96 8a 9a c2]
+44643:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7621   addr:0000022d98025140  data:[01 00 00 00 00 00 c8 c2 ee 03 4c 3e 40 21 9c c2]
+44644:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7635   addr:0000022d9803e820  data:[01 00 00 00 00 00 c8 c2 b0 73 17 3e 31 b8 9d c2]
+44645:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7649   addr:0000022d98057f00  data:[01 00 00 00 00 00 c8 c2 00 9a c2 3d 6c 4f 9f c2]
+44646:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7663   addr:0000022d980715e0  data:[01 00 00 00 ff ff c7 c2 00 f4 25 3d f7 e6 a0 c2]
+44647:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7677   addr:0000022d9808acc0  data:[01 00 00 00 00 00 c8 c2 80 7f 80 bc d5 7e a2 c2]
+44648:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7691   addr:0000022d980a43a0  data:[01 00 00 00 00 00 c8 c2 80 de 96 bd 09 17 a4 c2]
+44649:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7705   addr:0000022d980bda80  data:[01 00 00 00 fe ff c7 c2 d0 b6 08 be 94 af a5 c2]
+44649:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7719   addr:0000022d980d7160  data:[01 00 00 00 00 00 c8 c2 60 ff 47 be 82 48 a7 c2]
+44649:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7733   addr:0000022d980f0840  data:[01 00 00 00 ff ff c7 c2 14 b1 84 be d2 e1 a8 c2]
+44649:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7747   addr:0000022d98109f20  data:[01 00 00 00 00 00 c8 c2 28 7d a6 be 8c 7b aa c2]
+44649:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7761   addr:0000022d98123600  data:[01 00 00 00 00 00 c8 c2 78 72 c9 be b2 15 ac c2]
+44650:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7775   addr:0000022d9813cce0  data:[01 00 00 00 01 00 c8 c2 b0 a0 ed be 4e b0 ad c2]
+44650:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7789   addr:0000022d981563c0  data:[01 00 00 00 00 00 c8 c2 40 8c 09 bf 62 4b af c2]
+44650:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7803   addr:0000022d9816faa0  data:[01 00 00 00 00 00 c8 c2 e4 f5 1c bf f6 e6 b0 c2]
+44650:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7817   addr:0000022d98189180  data:[01 00 00 00 01 00 c8 c2 f4 16 31 bf 13 83 b2 c2]
+44650:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7831   addr:0000022d981a2860  data:[01 00 00 00 00 00 c8 c2 aa f9 45 bf be 1f b4 c2]
+44650:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7845   addr:0000022d981bbf40  data:[01 00 00 00 00 00 c8 c2 a0 b8 5b bf ce bf b5 c2]
+44650:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7859   addr:0000022d981d5620  data:[01 00 00 00 ff ff c7 c2 08 9f 72 bf 35 6c b7 c2]
+44651:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7873   addr:0000022d981eed00  data:[01 00 00 00 00 00 c8 c2 cf 4e 85 bf ae 16 b9 c2]
+44652:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7887   addr:0000022d982083e0  data:[01 00 00 00 00 00 c8 c2 54 ee 91 bf a0 c7 ba c2]
+44653:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7901   addr:0000022d98221ac0  data:[01 00 00 00 00 00 c8 c2 b6 2f 9f bf 46 79 bc c2]
+44654:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7915   addr:0000022d9823b1a0  data:[01 00 00 00 ff ff c7 c2 8d 1f ad bf 8a 2e be c2]
+44654:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7929   addr:0000022d98254880  data:[01 00 00 00 ff ff c7 c2 aa cb bb bf bb e7 bf c2]
+44654:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7943   addr:0000022d9826df60  data:[01 00 00 00 00 00 c8 c2 9a 36 cb bf 22 a1 c1 c2]
+44654:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7957   addr:0000022d98287640  data:[01 00 00 00 da cf c3 c2 61 50 0c c0 00 00 c8 c2]
+44655:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7971   addr:0000022d982a0d20  data:[01 00 00 00 36 61 c5 c2 04 d1 09 c0 00 00 c8 c2]
+44655:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20098  file:\Main\DxModel.cpp           line:32010   ID:7985   addr:0000022d982ba400  data:[01 00 00 00 eb f1 c6 c2 f0 35 07 c0 01 00 c8 c2]
+44655:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4539   addr:0000022df8b7c710  data:[01 00 00 00 73 b3 9c 42 ac 10 dc 3f 00 00 a0 42]
+44656:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4541   addr:0000022df8b95df0  data:[01 00 00 00 e4 4c a3 c2 ad ef d7 bf 00 00 a0 41]
+44657:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4551   addr:0000022df8baf4d0  data:[01 00 00 00 73 00 a6 c2 e4 3f e6 bf 00 00 a0 41]
+44657:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4561   addr:0000022df8bc8bb0  data:[01 00 00 00 aa da a8 c2 c8 d8 f4 bf 00 00 a0 41]
+44657:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4571   addr:0000022df8be2290  data:[01 00 00 00 d2 dd ab c2 28 d8 01 c0 01 00 a0 41]
+44657:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4581   addr:0000022df8bfb970  data:[01 00 00 00 a5 a7 ae c2 f0 51 08 c0 00 00 a0 41]
+44659:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4591   addr:0000022df8c15050  data:[01 00 00 00 12 60 b1 c2 90 2d 0e c0 00 00 a0 41]
+44659:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4601   addr:0000022df8c2e730  data:[01 00 00 00 00 00 a0 c2 b4 fd af bf 72 ab bd 41]
+44659:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4523   addr:0000022df96bc1b0  data:[01 00 00 00 3b 5d 10 c2 eb 9e 02 40 00 00 c8 42]
+44659:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4529   addr:0000022df96d5890  data:[01 00 00 00 00 00 a0 c1 61 39 d3 3f 31 d2 a4 42]
+44660:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4531   addr:0000022df96eef70  data:[01 00 00 00 98 8c 47 42 fc 56 bc 3f 00 00 c8 c2]
+44661:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4537   addr:0000022df9708650  data:[01 00 00 00 00 00 a0 42 5e f3 d9 3f 06 8c 00 c2]
+44661:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4611   addr:0000022de78954a0  data:[01 00 00 00 00 00 a0 c2 b8 90 ab bf c0 ae c0 41]
+44662:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4621   addr:0000022de78aeb80  data:[01 00 00 00 01 00 a0 c2 10 ee a6 bf 83 67 c3 41]
+44664:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4631   addr:0000022de78c8260  data:[01 00 00 00 01 00 a0 c2 d8 40 a2 bf 98 a3 c5 41]
+44664:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4641   addr:0000022de78e1940  data:[01 00 00 00 00 00 a0 c2 54 5f 9d bf 9c 7f c7 41]
+44665:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4651   addr:0000022de78fb020  data:[01 00 00 00 ff ff 9f c2 d2 60 98 bf 3b f0 c8 41]
+44665:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4661   addr:0000022de7914700  data:[01 00 00 00 00 00 a0 c2 e8 34 93 bf e6 df c9 41]
+44666:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4671   addr:0000022de792dde0  data:[01 00 00 00 ff ff 9f c2 4a 2e 8e bf 59 47 ca 41]
+44668:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4681   addr:0000022de79474c0  data:[01 00 00 00 00 00 a0 c2 38 5d 89 bf 54 43 ca 41]
+44669:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4691   addr:0000022de7960ba0  data:[01 00 00 00 00 00 a0 c2 5c a3 84 bf 60 3f ca 41]
+44670:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4701   addr:0000022de797a280  data:[01 00 00 00 01 00 a0 c2 0e 00 80 bf 82 3b ca 41]
+44671:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4711   addr:0000022de7993960  data:[01 00 00 00 00 00 a0 c2 74 e5 76 bf b2 37 ca 41]
+44672:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4721   addr:0000022de79ad040  data:[01 00 00 00 00 00 a0 c2 5c f5 6d bf f5 33 ca 41]
+44673:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4731   addr:0000022de79c6720  data:[01 00 00 00 01 00 a0 c2 e0 2e 65 bf 4a 30 ca 41]
+44675:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4741   addr:0000022de79dfe00  data:[01 00 00 00 01 00 a0 c2 68 8f 5c bf 46 2e ca 41]
+44676:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4751   addr:0000022de79f94e0  data:[01 00 00 00 00 00 a0 c2 64 6c 54 bf 50 b9 c9 41]
+44677:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4761   addr:0000022de7a12bc0  data:[01 00 00 00 00 00 a0 c2 c0 55 4e bf 24 49 c8 41]
+44678:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4771   addr:0000022de7a2c2a0  data:[01 00 00 00 00 00 a0 c2 58 0d 49 bf c4 80 c6 41]
+44679:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4781   addr:0000022de7a45980  data:[01 00 00 00 00 00 a0 c2 78 62 44 bf e6 7e c4 41]
+44680:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4791   addr:0000022de7a5f060  data:[01 00 00 00 00 00 a0 c2 90 21 40 bf ee 57 c2 41]
+44681:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4801   addr:0000022de7a78740  data:[01 00 00 00 00 00 a0 c2 10 1f 3c bf ab 15 c0 41]
+44683:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4811   addr:0000022de7a91e20  data:[01 00 00 00 00 00 a0 c2 a0 4f 38 bf 2e bf bd 41]
+44684:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4821   addr:0000022de7aab500  data:[01 00 00 00 01 00 a0 c2 74 11 35 bf 6a 2e bb 41]
+44685:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4831   addr:0000022de7ac4be0  data:[01 00 00 00 ff ff 9f c2 14 57 32 bf aa 7b b8 41]
+44687:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4841   addr:0000022de7ade2c0  data:[01 00 00 00 0a d6 ad c2 f1 db 9c bf 00 00 a0 41]
+44688:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4851   addr:0000022de7af79a0  data:[01 00 00 00 74 c9 ab c2 90 71 91 bf 01 00 a0 41]
+44689:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4861   addr:0000022de7b11080  data:[01 00 00 00 11 cd a9 c2 e1 7f 86 bf 01 00 a0 41]
+44691:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4871   addr:0000022de7b2a760  data:[01 00 00 00 2d f0 a7 c2 4a 2f 78 bf 00 00 a0 41]
+44692:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4881   addr:0000022de7b43e40  data:[01 00 00 00 10 39 a6 c2 b2 83 64 bf 00 00 a0 41]
+44694:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4891   addr:0000022de7b5d520  data:[01 00 00 00 20 a6 a4 c2 32 f3 51 bf 00 00 a0 41]
+44695:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4901   addr:0000022de7b76c00  data:[01 00 00 00 d6 35 a3 c2 be 73 40 bf 01 00 a0 41]
+44697:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4911   addr:0000022de7b902e0  data:[01 00 00 00 bc e6 a1 c2 04 fc 2f bf 00 00 a0 41]
+44698:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20094  file:\Main\DxModel.cpp           line:32010   ID:4921   addr:0000022de7ba99c0  data:[01 00 00 00 75 b7 a0 c2 88 82 20 bf 00 00 a0 41]
+44700:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5781   addr:0000022de7bc30a0  data:[01 00 00 00 ff ff c7 c2 00 4b 75 be d6 41 a3 c1]
+44701:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5795   addr:0000022de7bdc780  data:[01 00 00 00 ff ff 9f c2 a8 fa 2b 40 ce 11 c7 41]
+44702:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5797   addr:0000022de7bf5e60  data:[01 00 00 00 00 00 a0 c2 72 ac 1b 40 69 49 d8 c1]
+44703:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5801   addr:0000022de7c0f540  data:[01 00 00 00 60 a2 6a c2 e4 2f e5 3f 00 00 c8 42]
+44705:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5803   addr:0000022de7c28c20  data:[01 00 00 00 00 00 a0 c1 d6 5b 51 3f c8 33 c1 c2]
+44706:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5807   addr:0000022de7c42300  data:[01 00 00 00 2d 39 ad c1 dc a8 62 3f ff ff c7 42]
+44706:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5815   addr:0000022de7c5b9e0  data:[01 00 00 00 00 00 a0 42 81 fb c1 3f 51 4e 6e c2]
+44707:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5817   addr:0000022de7c750c0  data:[01 00 00 00 00 00 a0 42 88 fb c1 3f 27 11 8f 42]
+44709:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5819   addr:0000022de7c8e7a0  data:[01 00 00 00 01 00 c8 c2 b0 12 6b be 18 4c a7 c1]
+44710:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5829   addr:0000022de7ca7e80  data:[01 00 00 00 00 00 c8 c2 70 86 60 be 9d 84 ab c1]
+44711:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20095  file:\Main\DxModel.cpp           line:32010   ID:5839   addr:0000022de7cc1560  data:[01 00 00 00 01 00 c8 c2 d0 44 51 be 1f af ae c1]
+44712:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20096  file:\Main\DxModel.cpp           line:32010   ID:5849   addr:0000022de7cdac40  data:[01 00 00 00 00 00 c8 c2 60 99 41 be e2 ce b1 c1]
+44713:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4515   addr:0000022de22e1440  data:[01 00 00 00 00 00 a0 c2 96 ea 0f 40 38 b3 21 42]
+44714:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4519   addr:0000022de3925240  data:[01 00 00 00 97 96 9c c2 a7 73 d5 3f 01 00 a0 c2]
+44715:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4503   addr:0000022de3ae9f60  data:[01 00 00 00 ba b8 a0 c2 42 80 ca bf 00 00 a0 41]
+44716:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4517   addr:0000022de3f7dc10  data:[01 00 00 00 ed 43 96 c2 71 09 14 40 00 00 a0 42]
+44718:	size:    104160(   101.719kb)  user size:    104000(   101.562kb)  time:20093  file:\Main\DxModel.cpp           line:32010   ID:4521   addr:0000022de43523b0  data:[01 00 00 00 00 00 a0 c2 03 8d cf 3f 8e 83 b8 41]
+44719:	Total size:20904000(20414.062kb)  Alloc num:201
+44720:
