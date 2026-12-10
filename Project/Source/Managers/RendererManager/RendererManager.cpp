@@ -4,33 +4,43 @@
 #include "../../Component/AllComponents.h"
 #include "../../MyColor/MyColor.h"
 
-const VECTOR PLAYER_BATTLE_UI_POS = MyMath::Vec2D(200.0f, 80.0f);
-const VECTOR BOSS_BATTLE_UI_POS = MyMath::Vec2D(1400.0f, 80.0f);
+/*const VECTOR PLAYER_BATTLE_UI_POS = MyMath::Vec2D(200.0f, 80.0f);
+const VECTOR BOSS_BATTLE_UI_POS = MyMath::Vec2D(1400.0f, 80.0f);*/
+
+const VECTOR PLAYER_BATTLE_UI_POS = MyMath::Vec2D(200.0f, 800.0f);
+const VECTOR BOSS_BATTLE_UI_POS = MyMath::Vec2D(1400.0f, 800.0f);
 
 const VECTOR RESULT_UI_DEFAULT_POS = MyMath::Vec2D(450.0f, 500.0f);
 
 const VECTOR ICON_POS_OFFSET_BATTLE = MyMath::Vec2D(100.0f, 0.0f);
-const VECTOR NAME_POS_OFFSET_BATTLE = MyMath::Vec2D(-130.0f, -30.0f);
+const VECTOR NAME_POS_OFFSET_BATTLE = MyMath::Vec2D(-130.0f, -40.0f);
 const VECTOR HP_BAR_POS_OFFSET = MyMath::Vec2D(-50.0f, 30.0f);
 const VECTOR HP_GAUGE_POS_OFFSET = MyMath::Vec2D(-102.0f, -51.0f);
 const VECTOR HP_TEXT_POS_OFFSET = MyMath::Vec2D(0.0f, 50.0f);
 constexpr float FRAME_POS_X_INTERVAL_RESULT = 700.0f;
 constexpr float FRAME_POS_Y_INTERVAL = 150.0f;
 
-const VECTOR SKILL_UI_POS = MyMath::Vec2D(200.0f, 800.0f);
-const VECTOR SUPER_ATTACK_UI_POS = MyMath::Vec2D(500.0f, 800.0f);
+/*const VECTOR SKILL_UI_POS = MyMath::Vec2D(200.0f, 800.0f);
+const VECTOR SUPER_ATTACK_UI_POS = MyMath::Vec2D(500.0f, 800.0f);*/
+
+const VECTOR SKILL_UI_POS = MyMath::Vec2D(600.0f, 800.0f);
+const VECTOR SUPER_ATTACK_UI_POS = MyMath::Vec2D(800.0f, 800.0f);
 
 const VECTOR ICON_POS_OFFSET_RESULT = MyMath::Vec2D(120.0f, 0.0f);
 const VECTOR NAME_POS_OFFSET_RESULT = MyMath::Vec2D(-180.0f, -30.0f);
+
+const VECTOR PLAYER_DAMAGE_TEXT_POS = MyMath::Vec2D(120.0f, 850.0f);
+const VECTOR BOSS_DAMAGE_TEXT_POS = MyMath::Vec2D(1350.0f, 850.0f);
 
 RendererManager* RendererManager::m_Instance = nullptr;
 
 RendererManager::RendererManager()
 {
-	m_FontHandle[TIMER_TEXT] = CreateFontToHandle("HGS創英角ﾎﾟｯﾌﾟ体", 40, -1);
-	m_FontHandle[NAME_BATTLE_SCENE] = CreateFontToHandle("HGS創英角ﾎﾟｯﾌﾟ体", 42, -1);
-	m_FontHandle[NAME_RESULT_SCENE] = CreateFontToHandle("HGS創英角ﾎﾟｯﾌﾟ体", 64, -1);
-	m_FontHandle[MISSION_TEXT] = CreateFontToHandle("HGS創英角ﾎﾟｯﾌﾟ体", 30, -1);
+	m_FontHandle[TIMER_TEXT] = CreateFontToHandle("DotGothic16", 40, -1);
+	m_FontHandle[NAME_BATTLE_SCENE] = CreateFontToHandle("DotGothic16", 42, -1);
+	m_FontHandle[NAME_RESULT_SCENE] = CreateFontToHandle("DotGothic16", 64, -1);
+	m_FontHandle[MISSION_TEXT] = CreateFontToHandle("DotGothic16", 30, -1);
+	m_FontHandle[DAMAGE_TEXT] = CreateFontToHandle("DotGothic16", 36, -1);
 }
 
 RendererManager::~RendererManager()
@@ -289,12 +299,6 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateCharacterBattleU
 
 	if (characterParam->IsPlayer())
 	{
-		// HPテキスト生成
-		VECTOR hpTextPos = VAdd(hpBarPos, HP_TEXT_POS_OFFSET);
-		auto hpTextObj = CreateUIText(hpTextPos, COLOR_WHITE, TIMER_TEXT, "0 / 0");
-		hpTextObj->AddTag(TAG_HP_TEXT);
-		characterUI.push_back(hpTextObj);
-
 		// スキルゲージ生成
 		auto skillGaugeObj = CreateGauge("Data/UI/BattleScene/SkillGauge.png", CHARACTER_SKILL_GAUGE, SKILL_UI_POS, MyMath::VecSame(1.0f), 0.0f, characterParam);
 		characterUI.push_back(skillGaugeObj);
@@ -439,6 +443,27 @@ std::vector<std::shared_ptr<GameObject>> RendererManager::CreateMissionUI(const 
 	missionUI.push_back(numText);
 
 	return missionUI;
+}
+
+/// <summary>
+/// ダメージのテキスト生成
+/// </summary>
+/// <param name="pos">テキストの位置</param>
+/// <param name="damage">ダメージ量</param>
+/// <returns>テキストオブジェクト</returns>
+std::shared_ptr<GameObject> RendererManager::CreateDamageText(bool isBoss, int damage)
+{
+	VECTOR textPos = MyMath::VecZero();
+
+	textPos = isBoss ? BOSS_DAMAGE_TEXT_POS : PLAYER_DAMAGE_TEXT_POS;
+
+	auto damageTextObj = CreateUIText(textPos, COLOR_YELLOW, DAMAGE_TEXT, std::to_string(damage).c_str());
+
+	auto damageTextTimer = damageTextObj->AddComponent<Timer>();
+	damageTextTimer->CountStart(1);
+	damageTextTimer->SetIsLifeTimer(true);
+
+	return damageTextObj;
 }
 
 MyMath::VECTOR_INT RendererManager::GetCurrentIndex()

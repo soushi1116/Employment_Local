@@ -21,6 +21,7 @@ enum FontHandleType
 	NAME_BATTLE_SCENE,
 	NAME_RESULT_SCENE,
 	MISSION_TEXT,
+	DAMAGE_TEXT,
 	FONT_HANDLE_MAX,
 	FONT_HANDLE_NONE = -1
 };
@@ -52,6 +53,8 @@ public:
 	std::vector<std::shared_ptr<GameObject>> CreateCharacterBattleUI(std::shared_ptr<CharacterParameter> characterParam);
 	std::vector<std::shared_ptr<GameObject>> CreateCharacterResultUI(std::shared_ptr<CharacterParameter> characterParam, bool bossUICreated);
 	std::vector<std::shared_ptr<GameObject>> CreateMissionUI(const char* filePath);
+
+	std::shared_ptr<GameObject> CreateDamageText(bool isBoss, int damage);
 
 	MyMath::VECTOR_INT GetCurrentIndex();
 

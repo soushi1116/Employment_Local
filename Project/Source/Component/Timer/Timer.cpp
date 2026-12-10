@@ -12,6 +12,7 @@ Timer::Timer(GameObject* owner)
 	, m_CountDown(false)
 	, m_CountEnd(false)
 	, m_IsOverInterval(false)
+	, m_IsLifeTimer(false)
 {
 
 }
@@ -71,5 +72,11 @@ void Timer::Update()
 		m_CurrentTime = 0;
 		m_CountDown = false;
 		m_CountEnd = true;
+
+		// 寿命タイマーの場合、オブジェクトを削除
+		if (m_IsLifeTimer)
+		{
+			m_Owner->SetActive(false);
+		}
 	}
 }

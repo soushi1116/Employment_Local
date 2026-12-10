@@ -7,7 +7,7 @@
 #include "../Singleton.h"
 #include "../../MyMath/MyMath.h"
 
-const VECTOR MISSION_DEFAULT_POS = MyMath::Vec2D(1300.0f, 200.0f);
+const VECTOR MISSION_DEFAULT_POS = MyMath::Vec2D(1300.0f, 100.0f);
 const VECTOR MISSION_ICON_POS_OFFSET = MyMath::Vec2D(250.0f, 0.0f);
 const VECTOR MISSION_TEXT_POS_OFFSET = MyMath::Vec2D(120.0f, -10.0f);
 

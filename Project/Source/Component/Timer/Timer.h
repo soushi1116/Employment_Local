@@ -20,6 +20,7 @@ public:
 	void ResetCount();
 	void SetInterval(int interval) { m_Interval = interval; }
 	void SetIsOverInterval(bool isOver) { m_IsOverInterval = isOver; }
+	void SetIsLifeTimer(bool isLifeTimer) { m_IsLifeTimer = isLifeTimer; }
 
 	int GetCurrentSecond() const { return m_CurrentTime % 60; }
 	int GetCurrentMinute() const { return m_CurrentTime / 60; }
@@ -36,4 +37,5 @@ private:
 	bool m_CountDown;
 	bool m_CountEnd;
 	bool m_IsOverInterval;
+	bool m_IsLifeTimer;
 };

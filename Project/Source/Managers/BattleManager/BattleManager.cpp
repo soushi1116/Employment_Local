@@ -17,7 +17,7 @@ constexpr int TIMER_TEXT_SCALE = 40;
 
 constexpr float TIMER_FRAME_POS_OFFSET = 10.0f;
 
-const VECTOR TIMER_POS = MyMath::Vec2D(800.0f, 800.0f);
+const VECTOR TIMER_POS = MyMath::Vec2D(800.0f, 50.0f);
 const VECTOR TIMER_TEXT_OFFSET = MyMath::Vec2D(-60.0f, -15.0f);
 
 BattleManager* BattleManager::m_Instance = nullptr;

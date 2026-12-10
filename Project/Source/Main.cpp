@@ -30,6 +30,8 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 		return -1;
 	}
 
+	HANDLE fontHandle = AddFontFile("Data/Font/DotGothic16/DotGothic16-Regular.ttf");
+
 	SetLightAmbColor(GetColorF(0.4f, 0.4f, 0.4f, 1.0f));
 
 	// EffekseerManagerê∂ê¨ÅAèâä˙ê›íË
@@ -118,7 +120,12 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 
 	Input::Fin();
 
-	DxLib_End();
+	if (fontHandle != NULL)
+	{
+		RemoveFontFile(fontHandle);
+	}
+
+	DxLib::DxLib_End();
 
 	return 0;
 }

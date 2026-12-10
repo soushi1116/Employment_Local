@@ -214,7 +214,7 @@ void CharacterMove::Draw()
 
 	if (sharedPtrs.parameterShared->IsBoss())
 	{
-		DrawFormatString(0, 0, COLOR_YELLOW, "SuperAttackPoint:%d", sharedPtrs.parameterShared->GetSuperAttackPoint());
+		//DrawFormatString(0, 0, COLOR_YELLOW, "SuperAttackPoint:%d", sharedPtrs.parameterShared->GetSuperAttackPoint());
 	}
 #endif // _DEBUG	
 }
@@ -318,6 +318,10 @@ void CharacterMove::Damage(int damage)
 	}
 
 	EffectManager::GetInstance()->PlayEffect(EFFEKSEER_DAMAGE, sharedPtrs.physics3DShared);
+
+	auto damageText = RendererManager::GetInstance()->CreateDamageText(sharedPtrs.parameterShared->IsBoss(), damage);
+
+	SceneManager::GetInstance()->GetNowScene()->Instantiate(damageText);
 }
 
 void CharacterMove::HPHeal(int amount)

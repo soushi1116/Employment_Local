@@ -15,7 +15,7 @@ class DamageCollision;
 
 constexpr int STATE_LIFE_TIME = 30;
 
-const VECTOR STATE_ICON_DEFAULT_POS = MyMath::Vec2D(400.0f, 100.0f);
+const VECTOR STATE_ICON_DEFAULT_POS = MyMath::Vec2D(100.0f, 700.0f);
 const VECTOR STATE_ICON_POS_INTERVAL = MyMath::Vec2D(50.0f, 150.0f);
 constexpr float STATE_ICON_EXRATE = 0.7f;
 
