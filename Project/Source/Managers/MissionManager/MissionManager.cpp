@@ -121,6 +121,10 @@ std::vector<std::shared_ptr<GameObject>> MissionManager::CreateMission()
 		graphPath = "Data/UI/Mission/Damage.png";
 		missionCmp->SetBordarNum(100);
 		break;
+	case MOVE:
+		graphPath = "Data/UI/Mission/Move.png";
+		missionCmp->SetBordarNum(100);
+		break;
 	case MISSION_TYPE_MAX:
 		break;
 	case MISSION_TYPE_NONE:

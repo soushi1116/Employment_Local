@@ -171,6 +171,7 @@ enum MapType
 enum MissionType
 {
 	DAMAGE,
+	MOVE,
 	MISSION_TYPE_MAX,
 	MISSION_TYPE_NONE = -1
 };

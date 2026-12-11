@@ -6,7 +6,7 @@
 #include "../CollisionManager/CollisionManager.h"
 
 constexpr int ITEM_SPAWN_INTERVAL = 600;
-constexpr int ITEM_SPAWN_AREA_RANGE = 250;
+constexpr int ITEM_SPAWN_AREA_RANGE = 500;
 
 ItemManager* ItemManager::m_Instance = nullptr;
 

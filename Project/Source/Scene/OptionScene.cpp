@@ -94,6 +94,9 @@ void OptionScene::Start()
 	Instantiate(buttonBGMObj);
 	Instantiate(buttonSEObj);
 
+	optionGroupPtr->SetUp();
+	soundGroupPtr->SetUp();
+
 	m_IsBGMSetMode = false;
 	m_IsSESetMode = false;
 	m_ModeType = MODE_OPTION;

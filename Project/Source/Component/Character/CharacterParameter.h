@@ -28,8 +28,6 @@ public:
 
 	void SetRespawnTimer(int timer) { m_RespawnTimer = timer; }
 	void SetIndex(int index) { m_Index = index; }
-	void SetKilledNum(int num) { m_KilledNum = num; }
-	void AddKillNum() { m_KillNum ++; }
 
 	void SetName(std::string name) { m_Name = name; }
 	void SetType(CharacterType type) { m_Type = type; }
@@ -52,8 +50,6 @@ public:
 	bool IsChangeAnim() const{ return (m_PrevAnimType != m_AnimType); }
 
 	int GetIndex() const { return m_Index; }
-	int GetKilledNum() const { return m_KilledNum; }
-	int GetKillNum() const { return m_KillNum; }
 
 	std::string GetName() const { return m_Name; }
 
@@ -188,9 +184,6 @@ private:
 
 	int m_RespawnTimer = 0;
 	int m_Index = 0;
-	int m_KilledNum = 0;
-
-	int m_KillNum = 0;
 
 	std::string m_Name = {};
 

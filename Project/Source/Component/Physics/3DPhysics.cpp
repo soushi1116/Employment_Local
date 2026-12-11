@@ -3,6 +3,9 @@
 #include "../../MyMath/MyMath.h"
 #include "Collision/CollisionBase.h"
 #include "../../MyColor/MyColor.h"
+#include <cmath>
+#include "../Character/CharacterParameter.h"
+#include "../../Managers/BattleManager/BattleManager.h"
 
 constexpr float GRAVITY_ACCEL = 0.01f;
 
@@ -57,6 +60,15 @@ void Physics3D::Update()
 
 	m_Owner->SetPos(m_Transform.m_Pos);
 	m_Owner->SetScale(m_Transform.m_Scale);
+
+	const auto& characterParameter = m_Owner->GetComponent<CharacterParameter>();
+
+	if (characterParameter && characterParameter->IsPlayer())
+	{
+		VECTOR moveXZ = VGet(m_MoveInfo.m_Move.x, 0.0f, m_MoveInfo.m_Move.z);
+		int moveDistance = static_cast<int>(std::ceil(VSize(moveXZ)));
+		BattleManager::GetInstance()->AddMoveDistance(moveDistance);
+	}
 
 	VECTOR collPos = VAdd(m_Transform.m_Pos, m_CollInfo.m_PosOffset);
 

@@ -208,14 +208,13 @@ void CharacterMove::Draw()
 	if (!sharedPtrs.isSafety) return;
 
 #ifdef _DEBUG
-	int power = sharedPtrs.parameterShared->GetCurrentPower();
-	float defence = sharedPtrs.parameterShared->GetDefenceMagni();
-	int killedNum = sharedPtrs.parameterShared->GetKilledNum();
-
-	if (sharedPtrs.parameterShared->IsBoss())
+	if (sharedPtrs.parameterShared->IsPlayer())
 	{
-		//DrawFormatString(0, 0, COLOR_YELLOW, "SuperAttackPoint:%d", sharedPtrs.parameterShared->GetSuperAttackPoint());
+		int moveDistance = BattleManager::GetInstance()->GetMoveDistance() / 100;
+
+		DrawFormatString(0, 0, COLOR_YELLOW, "%d", moveDistance);
 	}
+
 #endif // _DEBUG	
 }
 

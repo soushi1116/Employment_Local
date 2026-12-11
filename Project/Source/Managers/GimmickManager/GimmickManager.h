@@ -6,7 +6,7 @@
 #include "../Singleton.h"
 #include "../../MyEnums/MyEnums.h"
 
-constexpr int FACTORY_GIMMICK_NUM = 4;
+constexpr int FACTORY_GIMMICK_NUM = 8;
 
 class GameObject;
 class GimmickBase;

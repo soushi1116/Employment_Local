@@ -64,6 +64,9 @@ public:
 	void AddKilledNum() { m_killedNum++; }
 	void AddDamageAmount(int damage) { m_DamageAmount += damage; }
 
+	void AddMoveDistance(int distance) { m_MoveDistance += distance; }
+	int GetMoveDistance() const { return m_MoveDistance; }
+
 private:
 	static BattleManager* m_Instance;
 
@@ -79,6 +82,7 @@ private:
 
 	int m_killedNum;
 	int m_DamageAmount;
+	int m_MoveDistance;
 
 	int m_TimerFrameHandle;
 

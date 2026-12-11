@@ -7,6 +7,7 @@
 #include "../../Sound/SoundManager.h"
 
 constexpr int MISSION_UI_BLINK_SPEED = 10;
+constexpr int MOVE_DISTANCE_OFFSET_MAGNI = 50;
 
 Mission::Mission(GameObject* owner)
 	: Component(owner)
@@ -35,6 +36,7 @@ void Mission::Start()
 		m_OriginNum = BattleManager::GetInstance()->GetDamageAmount();
 		break;
 	case MISSION_TYPE_MAX:
+		m_OriginNum = BattleManager::GetInstance()->GetMoveDistance();
 		break;
 	case MISSION_TYPE_NONE:
 		break;
@@ -56,6 +58,9 @@ void Mission::Step()
 	{
 	case DAMAGE:
 		totalNum = BattleManager::GetInstance()->GetDamageAmount();
+		break;
+	case MOVE:
+		totalNum = BattleManager::GetInstance()->GetMoveDistance() / MOVE_DISTANCE_OFFSET_MAGNI;
 		break;
 	case MISSION_TYPE_MAX:
 		break;
