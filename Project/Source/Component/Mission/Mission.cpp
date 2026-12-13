@@ -35,8 +35,10 @@ void Mission::Start()
 	case DAMAGE:
 		m_OriginNum = BattleManager::GetInstance()->GetDamageAmount();
 		break;
+	case MOVE:
+		m_OriginNum = BattleManager::GetInstance()->GetMoveDistance() / MOVE_DISTANCE_OFFSET_MAGNI;
+		break;
 	case MISSION_TYPE_MAX:
-		m_OriginNum = BattleManager::GetInstance()->GetMoveDistance();
 		break;
 	case MISSION_TYPE_NONE:
 		break;

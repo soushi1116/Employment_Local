@@ -23,55 +23,53 @@ void MissionManager::Update()
 {
 	if (m_Missions.empty()) return;
 
-	// 削除されるミッションの数
-	int removedNum = 0;
+	// 削除されるミッションの要素番号
+	std::vector<int> removedIndex;
 
-	// Missionオブジェクトが非アクティブなら削除して詰める	
-	auto newEnd = std::remove_if(m_Missions.begin(), m_Missions.end(),
-		[&removedNum](const auto& mission) {
-			for (const auto& missionObj : mission)
+	for (int i = 0; i < static_cast<int>(m_Missions.size()); i++)
+	{
+		for (const auto& missionObj : m_Missions[i])
+		{
+			if (auto missionShared = missionObj.lock())
 			{
-				if (auto missionShared = missionObj.lock())
-				{
-					if (!missionShared->GetComponent<Mission>()) continue;
+				if (!missionShared->GetComponent<Mission>()) continue;
 
-					if (!missionShared->IsActive())
-					{
-						removedNum++;
-						return true;
-					}
+				if (!missionShared->IsActive())
+				{
+					removedIndex.push_back(i);
+					break;
 				}
 			}
-
-			return false;
-		});
-
-	if (newEnd != m_Missions.end())
-	{
-		m_Missions.erase(newEnd, m_Missions.end());
+		}	
 	}
 
-	if (removedNum <= 0) return;
-
-	// 削除されたミッションの数だけ位置を詰める
-	for (int n = 0; n < removedNum; n++)
+	if (!removedIndex.empty())
 	{
 		for (int i = 0; i < m_Missions.size(); i++)
 		{
+			int moveUp = 0;
+
+			for (int index : removedIndex)
+			{
+				if (i > index) moveUp++;
+			}
+
+			if (moveUp == 0) continue;
+
 			const auto& missionUI = m_Missions[i];
 
 			for (int j = 0; j < missionUI.size(); j++)
 			{
 				const auto& uiObject = missionUI[j].lock();
 
-				if (!uiObject) continue;
+				if (!uiObject->IsActive()) continue;
 
 				const auto& spriteRenderer = uiObject->GetComponent<SpriteRenderer>();
 				const auto& textRenderer = uiObject->GetComponent<TextRenderer>();
 
 				VECTOR currentPos, newPos = MyMath::VecZero();
 
-				float posYDelta = -MISSION_POS_Y_INTERVAL;
+				float posYDelta = -MISSION_POS_Y_INTERVAL * moveUp;
 
 				if (spriteRenderer)
 				{
@@ -87,6 +85,11 @@ void MissionManager::Update()
 				}
 				else continue;
 			}
+		}
+
+		for (int i = static_cast<int>(removedIndex.size() - 1); i >= 0; --i)
+		{
+			m_Missions.erase(m_Missions.begin() + removedIndex[i]);
 		}
 	}
 }
