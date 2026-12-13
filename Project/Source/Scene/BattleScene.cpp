@@ -108,7 +108,6 @@ void BattleScene::Step()
 	battleManager->Step();
 	ItemManager::GetInstance()->Step();
 	BulletManager::GetInstance()->Step();
-	CollisionManager::GetInstance()->CheckCollision();
 
 	SceneManager* sceneManager = SceneManager::GetInstance();
 
