@@ -9,6 +9,9 @@
 #include <algorithm>
 #include "../../Sound/SoundManager.h"
 
+constexpr int MISSION_DAMAGE_BORDAR = 100;
+constexpr int MISSION_MOVE_BORDAR = 50;
+
 MissionManager::MissionManager()
 {
 
@@ -26,6 +29,7 @@ void MissionManager::Update()
 	// 削除されるミッションの要素番号
 	std::vector<int> removedIndex;
 
+	// 非アクティブのミッションの要素番号取得
 	for (int i = 0; i < static_cast<int>(m_Missions.size()); i++)
 	{
 		for (const auto& missionObj : m_Missions[i])
@@ -43,6 +47,7 @@ void MissionManager::Update()
 		}	
 	}
 
+	// 削除されたミッションがあれば位置を詰める
 	if (!removedIndex.empty())
 	{
 		for (int i = 0; i < m_Missions.size(); i++)
@@ -94,6 +99,10 @@ void MissionManager::Update()
 	}
 }
 
+/// <summary>
+/// Mission生成
+/// </summary>
+/// <returns>生成したMissionオブジェクトの配列</returns>
 std::vector<std::shared_ptr<GameObject>> MissionManager::CreateMission()
 {
 	std::vector<std::shared_ptr<GameObject>> missionObjs;
@@ -122,11 +131,11 @@ std::vector<std::shared_ptr<GameObject>> MissionManager::CreateMission()
 	{
 	case DAMAGE:
 		graphPath = "Data/UI/Mission/Damage.png";
-		missionCmp->SetBordarNum(100);
+		missionCmp->SetBordarNum(MISSION_DAMAGE_BORDAR);
 		break;
 	case MOVE:
 		graphPath = "Data/UI/Mission/Move.png";
-		missionCmp->SetBordarNum(100);
+		missionCmp->SetBordarNum(MISSION_MOVE_BORDAR);
 		break;
 	case MISSION_TYPE_MAX:
 		break;

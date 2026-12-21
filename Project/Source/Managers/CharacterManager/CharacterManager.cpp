@@ -12,8 +12,8 @@
 
 CharacterManager* CharacterManager::m_Instance = nullptr;
 
-const VECTOR BOSS_SPAWN_POS = VGet(0.0f, 0.0f, -150.0f);
-const VECTOR CHALLENGER_SPAWN_POS = VGet(0.0f, 0.0f, 150.0f);
+const VECTOR BOSS_SPAWN_POS = VGet(-50.0f, 0.0f, -150.0f);
+const VECTOR CHALLENGER_SPAWN_POS = VGet(50.0f, 0.0f, 150.0f);
 
 const std::string STATUS_DATA_PATH = "Data/Parameters/CharacterStatus.csv";
 

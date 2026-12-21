@@ -16,7 +16,7 @@
 #include "StateManager.h"
 
 constexpr float GRAVITY_ACCEL = 0.01f;
-constexpr float CHARACTER_ROTATION_SPEED = 0.03f;
+constexpr float CHARACTER_ROTATION_SPEED = 0.05f;
 
 constexpr float STICK_INPUT_OFFSET = 10000.0f;
 

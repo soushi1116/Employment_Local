@@ -81,7 +81,7 @@ void BattleManager::Step()
 
 		if (fps->TakeOneSecond())
 		{
-			characterShared->AddSkillPoint(10);
+			characterShared->AddSkillPoint(5);
 		}
 
 #ifdef _DEBUG
