@@ -37,7 +37,7 @@ void SceneManager::Init()
 	m_StateFunc[FIN] = &SceneManager::FinScene;
 
 #ifdef _DEBUG
-	CreateScene(DEBUG);
+	CreateScene(HOME);
 #else
 	CreateScene(TITLE);
 #endif // _DEBUG

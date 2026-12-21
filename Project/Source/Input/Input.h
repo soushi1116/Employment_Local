@@ -48,6 +48,15 @@ namespace Input
 		STICK_R_LEFT = (1U << 3),
 	};
 
+	enum InputDPad : unsigned int
+	{
+		D_PAD_NONE = 0,
+		D_PAD_UP = (1U << 0),
+		D_PAD_DOWN = (1U << 1),
+		D_PAD_RIGHT = (1U << 2),
+		D_PAD_LEFT = (1U << 3),
+	};
+
 	void Init();
 	void Update();
 	void Draw();
@@ -63,6 +72,11 @@ namespace Input
 	bool IsReleaseButton(InputButton button);
 	bool IsHoldButton(InputButton button);
 
+	bool IsInputDPad(InputDPad dPad);
+	bool IsTriggerDPad(InputDPad dPad);
+	bool IsReleaseDPad(InputDPad dPad);
+	bool IsHoldDPad(InputDPad dPad);
+
 	/*bool IsInputLeftStick(InputLeftStick left);
 	bool IsTriggerLeftStick(InputLeftStick left);
 	bool IsReleaseLeftStick(InputLeftStick left);
@@ -73,7 +87,4 @@ namespace Input
 
 	int GetRightStickX();
 	int GetRightStickY();
-
-	bool IsLeftStickInput(InputLeftStick input);
-
 }

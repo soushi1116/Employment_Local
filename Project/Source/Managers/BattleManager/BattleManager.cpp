@@ -35,6 +35,7 @@ BattleManager::BattleManager()
 	, m_CurrentMapType(MAP_TYPE_NONE)
 	, m_BossMember(MEMBER_NONE)
 	, m_TimerFrameHandle(0)
+	, m_MoveDistance(0)
 {
 
 }

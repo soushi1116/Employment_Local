@@ -7,6 +7,9 @@ int g_PrevInputState;
 int g_ButtonState;
 int g_PrevButtonState;
 
+int g_DPadState;
+int g_PrevDPadState;
+
 int g_LeftStickX;
 int g_LeftStickY;
 
@@ -34,6 +37,9 @@ namespace Input
 
 		g_PrevButtonState = g_ButtonState;
 		g_ButtonState = 0;
+
+		g_PrevDPadState = g_DPadState;
+		g_DPadState = 0;
 
 		if (CheckHitKey(KEY_INPUT_UP))
 		{
@@ -107,11 +113,29 @@ namespace Input
 		{
 			g_ButtonState |= BUTTON_LB;
 		}
+
+
+		if (GetJoypadInputState(DX_INPUT_PAD1) & PAD_INPUT_UP)
+		{
+			g_DPadState |= D_PAD_UP;
+		}
+		if (GetJoypadInputState(DX_INPUT_PAD1) & PAD_INPUT_DOWN)
+		{
+			g_DPadState |= D_PAD_DOWN;
+		}
+		if (GetJoypadInputState(DX_INPUT_PAD1) & PAD_INPUT_RIGHT)
+		{
+			g_DPadState |= D_PAD_RIGHT;
+		}
+		if (GetJoypadInputState(DX_INPUT_PAD1) & PAD_INPUT_LEFT)
+		{
+			g_DPadState |= D_PAD_LEFT;
+		}
 	}
 
 	void Draw()
 	{
-		//DrawFormatString(0, 0, GetColor(255, 255, 255), "%d" , GetJoypadInputState(DX_INPUT_PAD1), TRUE);
+		DrawFormatString(0, 0, GetColor(255, 255, 255), "%d" , GetJoypadInputState(DX_INPUT_PAD1), TRUE);
 	}
 
 	void Fin()
@@ -161,6 +185,27 @@ namespace Input
 		return (g_ButtonState & key) && (g_PrevButtonState & key);
 	}
 
+	// DPad
+	bool IsInputDPad(InputDPad dPad)
+	{
+		return g_DPadState & dPad;
+	}
+
+	bool IsTriggerDPad(InputDPad dPad)
+	{
+		return (g_DPadState & dPad) && !(g_PrevDPadState & dPad);
+	}
+
+	bool IsReleaseDPad(InputDPad dPad)
+	{
+		return !(g_DPadState & dPad) && (g_PrevDPadState & dPad);
+	}
+
+	bool IsHoldDPad(InputDPad dPad)
+	{
+		return (g_DPadState & dPad) && (g_PrevDPadState & dPad);
+	}
+
 	// LeftStick
 	int GetLeftStickX()
 	{
@@ -189,43 +234,5 @@ namespace Input
 		GetJoypadAnalogInputRight(&g_RightStickX, &g_RightStickY, DX_INPUT_PAD1);
 
 		return g_RightStickY;
-	}
-
-	bool IsLeftStickInput(InputLeftStick input)
-	{
-		bool result = false;
-		switch (input)
-		{
-		case Input::STICK_L_NONE:
-			break;
-		case Input::STICK_L_UP:
-			if (Input::GetLeftStickY() < -500)
-			{
-				result = true;
-			}
-			break;
-		case Input::STICK_L_DOWN:
-			if (Input::GetLeftStickY() > 500)
-			{
-				result = true;
-			}
-			break;
-		case Input::STICK_L_RIGHT:
-			if (Input::GetLeftStickX() > 500)
-			{
-				result = true;
-			}
-			break;
-		case Input::STICK_L_LEFT:
-			if (Input::GetLeftStickX() < -500)
-			{
-				result = true;
-			}
-			break;
-		default:
-			break;
-		}
-
-		return result;
 	}
 }

@@ -21,19 +21,19 @@ void UIInput::Start()
 
 void UIInput::Step()
 {
-	if (Input::IsLeftStickInput(Input::STICK_L_UP))
+	if (Input::IsTriggerDPad(Input::D_PAD_UP))
 	{
 		m_UIInput = CURSOR_UP;
 	}
-	else if (Input::IsLeftStickInput(Input::STICK_L_DOWN))
+	else if (Input::IsTriggerDPad(Input::D_PAD_DOWN))
 	{
 		m_UIInput = CURSOR_DOWN;
 	}
-	else if (Input::IsLeftStickInput(Input::STICK_L_RIGHT))
+	else if (Input::IsTriggerDPad(Input::D_PAD_RIGHT))
 	{
 		m_UIInput = CURSOR_RIGHT;
 	}
-	else if (Input::IsLeftStickInput(Input::STICK_L_LEFT))
+	else if (Input::IsTriggerDPad(Input::D_PAD_LEFT))
 	{
 		m_UIInput = CURSOR_LEFT;
 	}
