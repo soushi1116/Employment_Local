@@ -22,7 +22,10 @@ void SceneBase::Start()
 
 void SceneBase::Update()
 {
-	
+	for (const auto& gameObject : m_GameObjects)
+	{
+		gameObject->Update();
+	}
 }
 
 void SceneBase::RateUpdate()

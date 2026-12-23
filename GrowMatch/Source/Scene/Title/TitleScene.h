@@ -1,13 +1,13 @@
 #pragma once
-#include "SceneBase.h"
+#include "../SceneBase.h"
 
 class GameObject;
 
-class HomeScene : public SceneBase
+class TitleScene : public SceneBase
 {
 public:
-	HomeScene();
-	~HomeScene();
+	TitleScene();
+	~TitleScene();
 
 public:
 	void Init() override;

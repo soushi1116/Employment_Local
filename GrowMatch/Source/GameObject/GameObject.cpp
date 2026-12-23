@@ -13,12 +13,18 @@ GameObject::~GameObject()
 
 void GameObject::Start()
 {
-
+	for (const auto& component : m_Components)
+	{
+		component->Start();
+	}
 }
 
 void GameObject::Update()
 {
-
+	for (const auto& component : m_Components)
+	{
+		component->Update();
+	}
 }
 
 void GameObject::Draw()

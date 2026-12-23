@@ -19,6 +19,30 @@
     <Filter Include="Source\Input">
       <UniqueIdentifier>{97151ea1-abfb-482a-91a9-545033527322}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Component\UI">
+      <UniqueIdentifier>{5cf397ed-7967-453c-8a46-435ab1fc4c5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\MyLibrary">
+      <UniqueIdentifier>{8469b6e8-bd16-45bc-8171-c1bd03b4b49d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\MyLibrary\MyMath">
+      <UniqueIdentifier>{f4dd2906-2dc4-4e50-b141-a8ace5d14686}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Title">
+      <UniqueIdentifier>{66609374-4c4e-4729-8d73-7fc3d921eaee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Home">
+      <UniqueIdentifier>{6686269b-70fa-4c35-848c-b049813b080d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Battle">
+      <UniqueIdentifier>{26d3522d-17bb-4e71-999b-aa6f1204177c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Option">
+      <UniqueIdentifier>{53058d79-5593-46e9-92fe-b9b2e8ed1a08}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\DebugScene">
+      <UniqueIdentifier>{0f260029-b85b-4158-a9d5-92379dab79f6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Source\Main.cpp">
@@ -33,9 +57,6 @@
     <ClCompile Include="..\Source\Scene\SceneManager.cpp">
       <Filter>Source\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\Scene\TitleScene.cpp">
-      <Filter>Source\Scene</Filter>
-    </ClCompile>
     <ClCompile Include="..\Source\Component\Component.cpp">
       <Filter>Source\Component</Filter>
     </ClCompile>
@@ -45,8 +66,32 @@
     <ClCompile Include="..\Source\Input\Input.cpp">
       <Filter>Source\Input</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\Scene\HomeScene.cpp">
-      <Filter>Source\Scene</Filter>
+    <ClCompile Include="..\Source\Component\UI\ButtonGroup.cpp">
+      <Filter>Source\Component\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\MyLibrary\MyMath\MyMath.cpp">
+      <Filter>Source\MyLibrary\MyMath</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\UI\Button.cpp">
+      <Filter>Source\Component\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Scene\Home\HomeScene.cpp">
+      <Filter>Source\Scene\Home</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Scene\Battle\BattleScene.cpp">
+      <Filter>Source\Scene\Battle</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Scene\Option\OptionScene.cpp">
+      <Filter>Source\Scene\Option</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Scene\Title\TitleScene.cpp">
+      <Filter>Source\Scene\Title</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Renderer\ModelRenderer.cpp">
+      <Filter>Source\Component\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Scene\DebugScene\DebugScene.cpp">
+      <Filter>Source\Scene\DebugScene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -57,9 +102,6 @@
       <Filter>Source\Scene</Filter>
     </ClInclude>
     <ClInclude Include="..\Source\Scene\SceneManager.h">
-      <Filter>Source\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Source\Scene\TitleScene.h">
       <Filter>Source\Scene</Filter>
     </ClInclude>
     <ClInclude Include="..\Source\Scene\SceneParameter.h">
@@ -80,8 +122,32 @@
     <ClInclude Include="..\Source\Input\InputParameter.h">
       <Filter>Source\Input</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\Scene\HomeScene.h">
-      <Filter>Source\Scene</Filter>
+    <ClInclude Include="..\Source\Component\UI\ButtonGroup.h">
+      <Filter>Source\Component\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\MyLibrary\MyMath\MyMath.h">
+      <Filter>Source\MyLibrary\MyMath</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\UI\Button.h">
+      <Filter>Source\Component\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Scene\Home\HomeScene.h">
+      <Filter>Source\Scene\Home</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Scene\Battle\BattleScene.h">
+      <Filter>Source\Scene\Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Scene\Option\OptionScene.h">
+      <Filter>Source\Scene\Option</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Scene\Title\TitleScene.h">
+      <Filter>Source\Scene\Title</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Renderer\ModelRenderer.h">
+      <Filter>Source\Component\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Scene\DebugScene\DebugScene.h">
+      <Filter>Source\Scene\DebugScene</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

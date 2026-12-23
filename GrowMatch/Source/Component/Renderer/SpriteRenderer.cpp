@@ -8,7 +8,7 @@ SpriteRenderer::SpriteRenderer(GameObject* owner)
 	, m_CenterX(0)
 	, m_CenterY(0)
 	, m_Alpha(255)
-	, m_Bright(0)
+	, m_Bright(255)
 {
 
 }
@@ -30,6 +30,8 @@ void SpriteRenderer::Update()
 
 void SpriteRenderer::Draw()
 {
+	Component::Draw();
+
 	VECTOR pos = m_Owner->GetTransform().m_Pos;
 	VECTOR scale = m_Owner->GetTransform().m_Scale;
 	float angle = m_Owner->GetTransform().m_Rot.x;
@@ -43,12 +45,16 @@ void SpriteRenderer::Draw()
 
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, m_Alpha);
 
+	SetDrawBright(m_Bright, m_Bright, m_Bright);
+
 	DrawRotaGraph3(
 		static_cast<int>(pos.x), static_cast<int>(pos.y),
 		m_CenterX, m_CenterY, 
 		static_cast<double>(scale.x), static_cast<double>(scale.y),
 		static_cast<double>(angle),
 		m_Handle, TRUE);
+
+	SetDrawBright(255, 255, 255);
 
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }

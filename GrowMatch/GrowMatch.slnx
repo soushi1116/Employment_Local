@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="GrowMatch/GrowMatch.vcxproj" />
+  <Project Path="GrowMatch/GrowMatch.vcxproj" Id="d8695de3-f5f1-47e5-b2c5-be09538bed44" />
 </Solution>

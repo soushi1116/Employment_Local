@@ -1,6 +1,9 @@
 #include "SceneManager.h"
-#include "TitleScene.h"
-#include "HomeScene.h"
+#include "Title/TitleScene.h"
+#include "Home/HomeScene.h"
+#include "Battle/BattleScene.h"
+#include "Option/OptionScene.h"
+#include "DebugScene/DebugScene.h"
 
 SceneManager* SceneManager::m_Instance = nullptr;
 
@@ -30,9 +33,9 @@ void SceneManager::Init()
 	m_StateFunc[FIN] = &SceneManager::FinScene;
 
 #ifdef _DEBUG
-	CreateScene(TITLE);
+	CreateScene(SCENE_DEBUG);
 #else
-	CreateScene(TITLE);
+	CreateScene(SCENE_TITLE);
 #endif // _DEBUG
 
 	m_State = INIT;
@@ -119,11 +122,20 @@ void SceneManager::CreateScene(SceneType type)
 
 	switch (type)
 	{
-	case TITLE:
+	case SCENE_TITLE:
 		m_NowScene = new TitleScene;
 		break;
-	case HOME:
+	case SCENE_HOME:
 		m_NowScene = new HomeScene;
+		break;
+	case SCENE_BATTLE:
+		m_NowScene = new BattleScene;
+		break;
+	case SCENE_OPTION:
+		m_NowScene = new OptionScene;
+		break;
+	case SCENE_DEBUG:
+		m_NowScene = new DebugScene;
 		break;
 	case SCENE_TYPE_NONE:
 		break;

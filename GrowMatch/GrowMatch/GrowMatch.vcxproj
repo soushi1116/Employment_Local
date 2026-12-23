@@ -20,27 +20,41 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Source\Component\Component.cpp" />
+    <ClCompile Include="..\Source\Component\Renderer\ModelRenderer.cpp" />
     <ClCompile Include="..\Source\Component\Renderer\SpriteRenderer.cpp" />
+    <ClCompile Include="..\Source\Component\UI\Button.cpp" />
+    <ClCompile Include="..\Source\Component\UI\ButtonGroup.cpp" />
     <ClCompile Include="..\Source\GameObject\GameObject.cpp" />
     <ClCompile Include="..\Source\Input\Input.cpp" />
     <ClCompile Include="..\Source\Main.cpp" />
-    <ClCompile Include="..\Source\Scene\HomeScene.cpp" />
+    <ClCompile Include="..\Source\MyLibrary\MyMath\MyMath.cpp" />
+    <ClCompile Include="..\Source\Scene\Battle\BattleScene.cpp" />
+    <ClCompile Include="..\Source\Scene\DebugScene\DebugScene.cpp" />
+    <ClCompile Include="..\Source\Scene\Home\HomeScene.cpp" />
+    <ClCompile Include="..\Source\Scene\Option\OptionScene.cpp" />
     <ClCompile Include="..\Source\Scene\SceneBase.cpp" />
     <ClCompile Include="..\Source\Scene\SceneManager.cpp" />
-    <ClCompile Include="..\Source\Scene\TitleScene.cpp" />
+    <ClCompile Include="..\Source\Scene\Title\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Source\Component\Component.h" />
+    <ClInclude Include="..\Source\Component\Renderer\ModelRenderer.h" />
     <ClInclude Include="..\Source\Component\Renderer\SpriteRenderer.h" />
+    <ClInclude Include="..\Source\Component\UI\Button.h" />
+    <ClInclude Include="..\Source\Component\UI\ButtonGroup.h" />
     <ClInclude Include="..\Source\GameObject\GameObject.h" />
     <ClInclude Include="..\Source\GameObject\GameObjectParameter.h" />
     <ClInclude Include="..\Source\Input\Input.h" />
     <ClInclude Include="..\Source\Input\InputParameter.h" />
-    <ClInclude Include="..\Source\Scene\HomeScene.h" />
+    <ClInclude Include="..\Source\MyLibrary\MyMath\MyMath.h" />
+    <ClInclude Include="..\Source\Scene\Battle\BattleScene.h" />
+    <ClInclude Include="..\Source\Scene\DebugScene\DebugScene.h" />
+    <ClInclude Include="..\Source\Scene\Home\HomeScene.h" />
+    <ClInclude Include="..\Source\Scene\Option\OptionScene.h" />
     <ClInclude Include="..\Source\Scene\SceneBase.h" />
     <ClInclude Include="..\Source\Scene\SceneManager.h" />
     <ClInclude Include="..\Source\Scene\SceneParameter.h" />
-    <ClInclude Include="..\Source\Scene\TitleScene.h" />
+    <ClInclude Include="..\Source\Scene\Title\TitleScene.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

@@ -13,8 +13,13 @@ enum SceneState
 
 enum SceneType
 {
-	TITLE,
-	HOME,
+	SCENE_TITLE,
+	SCENE_HOME,
+	SCENE_BATTLE,
+	SCENE_OPTION,
+
+	SCENE_DEBUG,
+
 	SCENE_TYPE_MAX,
 	SCENE_TYPE_NONE = -1
 };
