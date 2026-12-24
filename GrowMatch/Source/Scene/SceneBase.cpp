@@ -24,6 +24,11 @@ void SceneBase::Update()
 {
 	for (const auto& gameObject : m_GameObjects)
 	{
+		gameObject->Step();
+	}
+
+	for (const auto& gameObject : m_GameObjects)
+	{
 		gameObject->Update();
 	}
 }

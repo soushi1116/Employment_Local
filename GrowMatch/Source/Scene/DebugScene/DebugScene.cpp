@@ -5,6 +5,7 @@
 #include "../../GameObject/GameObject.h"
 #include "../../Component/Renderer/SpriteRenderer.h"
 #include "../../Component/Renderer/ModelRenderer.h"
+#include "../../Component/Camera/DebugCamera.h"
 #include "../../Input/Input.h"
 #include "../../MyLibrary/MyMath/MyMath.h"
 
@@ -28,13 +29,22 @@ DebugScene::~DebugScene()
 
 void DebugScene::Init()
 {
+	// ステージ
 	std::shared_ptr<GameObject> stageObj = std::make_shared<GameObject>();
 
 	std::shared_ptr<ModelRenderer> stageModel = stageObj->AddComponent<ModelRenderer>();
 	stageModel->LoadHandle("../Data/Map/Factory/Factory.x");
 	stageObj->SetPos(MyMath::VecZero());
 
+	// カメラ
+	std::shared_ptr<GameObject> cameraObj = std::make_shared<GameObject>();
+
+	std::shared_ptr<DebugCamera> camera = cameraObj->AddComponent<DebugCamera>();
+	cameraObj->SetPos(MyMath::VecZero());
+	cameraObj->Start();
+
 	m_GameObjects.push_back(stageObj);
+	m_GameObjects.push_back(cameraObj);
 }
 
 void DebugScene::Load()

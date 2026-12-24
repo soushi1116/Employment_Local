@@ -11,6 +11,11 @@ Component::~Component()
 
 }
 
+void Component::Step()
+{
+
+}
+
 void Component::Draw()
 {
 

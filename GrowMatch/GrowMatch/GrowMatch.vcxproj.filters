@@ -43,6 +43,9 @@
     <Filter Include="Source\Scene\DebugScene">
       <UniqueIdentifier>{0f260029-b85b-4158-a9d5-92379dab79f6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Component\Camera">
+      <UniqueIdentifier>{61616189-49c0-4682-b70d-6f3f6c7e0465}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Source\Main.cpp">
@@ -92,6 +95,9 @@
     </ClCompile>
     <ClCompile Include="..\Source\Scene\DebugScene\DebugScene.cpp">
       <Filter>Source\Scene\DebugScene</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Camera\DebugCamera.cpp">
+      <Filter>Source\Component\Camera</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -148,6 +154,9 @@
     </ClInclude>
     <ClInclude Include="..\Source\Scene\DebugScene\DebugScene.h">
       <Filter>Source\Scene\DebugScene</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Camera\DebugCamera.h">
+      <Filter>Source\Component\Camera</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

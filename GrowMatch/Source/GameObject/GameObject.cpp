@@ -19,6 +19,14 @@ void GameObject::Start()
 	}
 }
 
+void GameObject::Step()
+{
+	for (const auto& component : m_Components)
+	{
+		component->Step();
+	}
+}
+
 void GameObject::Update()
 {
 	for (const auto& component : m_Components)

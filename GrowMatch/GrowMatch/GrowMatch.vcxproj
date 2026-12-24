@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Source\Component\Camera\DebugCamera.cpp" />
     <ClCompile Include="..\Source\Component\Component.cpp" />
     <ClCompile Include="..\Source\Component\Renderer\ModelRenderer.cpp" />
     <ClCompile Include="..\Source\Component\Renderer\SpriteRenderer.cpp" />
@@ -37,6 +38,7 @@
     <ClCompile Include="..\Source\Scene\Title\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Source\Component\Camera\DebugCamera.h" />
     <ClInclude Include="..\Source\Component\Component.h" />
     <ClInclude Include="..\Source\Component\Renderer\ModelRenderer.h" />
     <ClInclude Include="..\Source\Component\Renderer\SpriteRenderer.h" />

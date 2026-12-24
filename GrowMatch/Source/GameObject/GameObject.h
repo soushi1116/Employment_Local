@@ -15,6 +15,7 @@ public:
 	virtual ~GameObject();
 
 	void Start();
+	void Step();
 	void Update();
 	void Draw();
 
