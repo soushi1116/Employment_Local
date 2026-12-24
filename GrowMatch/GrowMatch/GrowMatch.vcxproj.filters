@@ -46,6 +46,15 @@
     <Filter Include="Source\Component\Camera">
       <UniqueIdentifier>{61616189-49c0-4682-b70d-6f3f6c7e0465}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Component\Character">
+      <UniqueIdentifier>{c68105e9-fe48-450c-89fc-81577a2122ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Component\Character\CharacterInput">
+      <UniqueIdentifier>{015f34d9-f978-442e-92f8-bfa43ceec489}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Component\Character\CharacterMove">
+      <UniqueIdentifier>{de3dc59c-d5a7-4df9-9fa4-4384d14fef7a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Source\Main.cpp">
@@ -97,6 +106,15 @@
       <Filter>Source\Scene\DebugScene</Filter>
     </ClCompile>
     <ClCompile Include="..\Source\Component\Camera\DebugCamera.cpp">
+      <Filter>Source\Component\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Character\CharacterInput\CharacterInput.cpp">
+      <Filter>Source\Component\Character\CharacterInput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Character\CharacterMove\CharacterMove.cpp">
+      <Filter>Source\Component\Character\CharacterMove</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Camera\CharacterCamera.cpp">
       <Filter>Source\Component\Camera</Filter>
     </ClCompile>
   </ItemGroup>
@@ -156,6 +174,15 @@
       <Filter>Source\Scene\DebugScene</Filter>
     </ClInclude>
     <ClInclude Include="..\Source\Component\Camera\DebugCamera.h">
+      <Filter>Source\Component\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Character\CharacterInput\CharacterInput.h">
+      <Filter>Source\Component\Character\CharacterInput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Character\CharacterMove\CharacterMove.h">
+      <Filter>Source\Component\Character\CharacterMove</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Camera\CharacterCamera.h">
       <Filter>Source\Component\Camera</Filter>
     </ClInclude>
   </ItemGroup>

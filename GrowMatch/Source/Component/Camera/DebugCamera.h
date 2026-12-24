@@ -18,5 +18,6 @@ public:
 private:
 	VECTOR m_UpVec;
 	VECTOR m_TargetPos;
+	VECTOR m_TargetRot;
 };
 

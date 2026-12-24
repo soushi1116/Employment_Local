@@ -6,6 +6,8 @@
 #include "../../Component/Renderer/SpriteRenderer.h"
 #include "../../Component/Renderer/ModelRenderer.h"
 #include "../../Component/Camera/DebugCamera.h"
+#include "../../Component//Camera/CharacterCamera.h"
+#include "../../Component/Character/CharacterMove/CharacterMove.h"
 #include "../../Input/Input.h"
 #include "../../MyLibrary/MyMath/MyMath.h"
 
@@ -36,14 +38,27 @@ void DebugScene::Init()
 	stageModel->LoadHandle("../Data/Map/Factory/Factory.x");
 	stageObj->SetPos(MyMath::VecZero());
 
+	// ナイト
+	std::shared_ptr<GameObject> knightObj = std::make_shared<GameObject>();
+
+	std::shared_ptr<ModelRenderer> knightModel = knightObj->AddComponent<ModelRenderer>();
+	knightModel->LoadHandle("../Data/Character/Knight.x");
+	knightModel->SetTexture("../Data/Character/Knight_diffuse.png");
+	knightObj->SetPos(MyMath::VecY(10.0f));
+	knightModel->SetModelScale(MyMath::VecSame(10.0f));
+
+	std::shared_ptr<CharacterMove> knightMove = knightObj->AddComponent<CharacterMove>();
+
 	// カメラ
 	std::shared_ptr<GameObject> cameraObj = std::make_shared<GameObject>();
 
-	std::shared_ptr<DebugCamera> camera = cameraObj->AddComponent<DebugCamera>();
+	std::shared_ptr<CharacterCamera> camera = cameraObj->AddComponent<CharacterCamera>();
 	cameraObj->SetPos(MyMath::VecZero());
 	cameraObj->Start();
+	camera->SetTargetObj(knightObj);
 
 	m_GameObjects.push_back(stageObj);
+	m_GameObjects.push_back(knightObj);
 	m_GameObjects.push_back(cameraObj);
 }
 
