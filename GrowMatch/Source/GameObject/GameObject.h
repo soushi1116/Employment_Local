@@ -19,6 +19,8 @@ public:
 	void Update();
 	void Draw();
 
+	void ApplyMove();
+
 	template <typename T, typename... Args>
 	std::shared_ptr<T> AddComponent(Args&&... args)
 	{
@@ -70,6 +72,8 @@ public:
 	void SetScale(VECTOR scale) { m_Transform.m_Scale = scale; }
 	void SetRot(VECTOR rot) { m_Transform.m_Rot = rot; }
 
+	void AddMove(VECTOR move) { m_Move = VAdd(m_Move, move); }
+
 private:
 	std::vector<std::shared_ptr<Component>> m_Components;
 	std::vector<Tag> m_Tags;
@@ -77,4 +81,6 @@ private:
 	bool m_Active;
 
 	Transform m_Transform;
+
+	VECTOR m_Move;
 };

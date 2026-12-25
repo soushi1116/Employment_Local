@@ -16,6 +16,8 @@ public:
 	virtual void Update() = 0;
 	virtual void Draw();
 
+	GameObject* GetOwner() const { return m_Owner; }
+
 protected:
 	GameObject* m_Owner;
 };

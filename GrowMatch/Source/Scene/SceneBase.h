@@ -18,7 +18,7 @@ public:
 	virtual void Start();
 	virtual void Step() = 0;
 	virtual void Update();
-	virtual void RateUpdate();
+	virtual void LateUpdate();
 	virtual void Draw();
 	virtual void Fin();
 

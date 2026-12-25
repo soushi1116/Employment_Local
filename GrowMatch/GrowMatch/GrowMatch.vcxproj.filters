@@ -55,6 +55,15 @@
     <Filter Include="Source\Component\Character\CharacterMove">
       <UniqueIdentifier>{de3dc59c-d5a7-4df9-9fa4-4384d14fef7a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Component\Gravity">
+      <UniqueIdentifier>{dc7efd2c-d193-4e0e-a85a-96d313a5344f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Component\Collision">
+      <UniqueIdentifier>{f271b10e-0f07-43c3-8fe5-5a3d4e856049}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Singleton">
+      <UniqueIdentifier>{efe1a5ab-5532-413b-81f3-8530d95eb11b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Source\Main.cpp">
@@ -116,6 +125,21 @@
     </ClCompile>
     <ClCompile Include="..\Source\Component\Camera\CharacterCamera.cpp">
       <Filter>Source\Component\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Gravity\Gravity.cpp">
+      <Filter>Source\Component\Gravity</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Collision\SphereCollision.cpp">
+      <Filter>Source\Component\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Collision\MeshCollision.cpp">
+      <Filter>Source\Component\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Collision\CollisionFunction.cpp">
+      <Filter>Source\Component\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\Component\Collision\CollisionManager.cpp">
+      <Filter>Source\Component\Collision</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -184,6 +208,27 @@
     </ClInclude>
     <ClInclude Include="..\Source\Component\Camera\CharacterCamera.h">
       <Filter>Source\Component\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Camera\CameraParam.h">
+      <Filter>Source\Component\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Gravity\Gravity.h">
+      <Filter>Source\Component\Gravity</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Collision\SphereCollision.h">
+      <Filter>Source\Component\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Collision\MeshCollision.h">
+      <Filter>Source\Component\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Collision\CollisionFunction.h">
+      <Filter>Source\Component\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Component\Collision\CollisionManager.h">
+      <Filter>Source\Component\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\Singleton\Singleton.h">
+      <Filter>Source\Singleton</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -29,25 +29,25 @@ void CharacterMove::Update()
 	float rotY = m_Owner->GetTransform().m_Rot.y;
 
 	m_Forward = VNorm(VGet(sinf(rotY), 0.0f, cosf(rotY)));
-	m_Right = VNorm(VGet(cos(rotY), 0.0f, -sinf(rotY)));
+	m_Right = VNorm(VGet(cosf(rotY), 0.0f, -sinf(rotY)));
 
-	VECTOR newPos = m_Owner->GetTransform().m_Pos;
+	VECTOR move = MyMath::VecZero();
 
 	if (Input::IsInputDPad(Input::D_PAD_UP))
 	{
-		newPos = VAdd(newPos, VScale(m_Forward, CHARACTER_MOVE_SPEED));
+		move = VAdd(move, VScale(m_Forward, CHARACTER_MOVE_SPEED));
 	}
 	if (Input::IsInputDPad(Input::D_PAD_DOWN))
 	{
-		newPos = VAdd(newPos, VScale(m_Forward, -CHARACTER_MOVE_SPEED));
+		move = VAdd(move, VScale(m_Forward, -CHARACTER_MOVE_SPEED));
 	}
 	if (Input::IsInputDPad(Input::D_PAD_RIGHT))
 	{
-		newPos = VAdd(newPos, VScale(m_Right, CHARACTER_MOVE_SPEED));
+		move = VAdd(move, VScale(m_Right, CHARACTER_MOVE_SPEED));
 	}
 	if (Input::IsInputDPad(Input::D_PAD_LEFT))
 	{
-		newPos = VAdd(newPos, VScale(m_Right, -CHARACTER_MOVE_SPEED));
+		move = VAdd(move, VScale(m_Right, -CHARACTER_MOVE_SPEED));
 	}
 
 	int rightStickX = Input::GetRightStickX();
@@ -59,9 +59,7 @@ void CharacterMove::Update()
 		newRotY += static_cast<float>(rightStickX) * CHARACTER_ROTATION_SPEED / 10000.0f;
 	}
 
-	m_Owner->SetPos(newPos);
-	m_Owner->GetComponent<ModelRenderer>()->SetModelPos(newPos);
+	m_Owner->AddMove(move);
 
 	m_Owner->SetRot(MyMath::VecY(newRotY));
-	m_Owner->GetComponent<ModelRenderer>()->SetModelRot(MyMath::VecY(newRotY));
 }

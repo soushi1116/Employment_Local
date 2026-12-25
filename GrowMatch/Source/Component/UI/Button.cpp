@@ -7,6 +7,7 @@
 Button::Button(GameObject* owner) 
 	: Component(owner)
 	, m_IsSelected(false)
+	, m_Type(BUTTON_TYPE_NONE)
 {
 	m_Index = MyMath::VGetInt(0, 0, 0);
 }

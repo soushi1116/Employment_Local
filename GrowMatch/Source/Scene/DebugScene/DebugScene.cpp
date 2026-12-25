@@ -8,8 +8,12 @@
 #include "../../Component/Camera/DebugCamera.h"
 #include "../../Component//Camera/CharacterCamera.h"
 #include "../../Component/Character/CharacterMove/CharacterMove.h"
+#include "../../Component/Gravity/Gravity.h"
+#include "../../Component/Collision/MeshCollision.h"
+#include "../../Component/Collision/SphereCollision.h"
 #include "../../Input/Input.h"
 #include "../../MyLibrary/MyMath/MyMath.h"
+#include "../../Component/Collision/CollisionManager.h"
 
 constexpr int BLINK_SPEED = 5;
 constexpr int PUSHED_BLINK_SPEED = 20;
@@ -31,6 +35,9 @@ DebugScene::~DebugScene()
 
 void DebugScene::Init()
 {
+	CollisionManager::CreateInstance();
+	CollisionManager* collisionManager = CollisionManager::GetInstance();
+
 	// ステージ
 	std::shared_ptr<GameObject> stageObj = std::make_shared<GameObject>();
 
@@ -38,16 +45,29 @@ void DebugScene::Init()
 	stageModel->LoadHandle("../Data/Map/Factory/Factory.x");
 	stageObj->SetPos(MyMath::VecZero());
 
+	std::shared_ptr<MeshCollision> stageCollision = stageObj->AddComponent<MeshCollision>();
+	stageCollision->LoadCollisionHandle("../Data/Map/Factory/FactoryCollision.x");
+	collisionManager->AddStageCollision(stageCollision);
+
 	// ナイト
 	std::shared_ptr<GameObject> knightObj = std::make_shared<GameObject>();
 
 	std::shared_ptr<ModelRenderer> knightModel = knightObj->AddComponent<ModelRenderer>();
 	knightModel->LoadHandle("../Data/Character/Knight.x");
 	knightModel->SetTexture("../Data/Character/Knight_diffuse.png");
-	knightObj->SetPos(MyMath::VecY(10.0f));
+	knightObj->SetPos(MyMath::VecY(100.0f));
 	knightModel->SetModelScale(MyMath::VecSame(10.0f));
 
 	std::shared_ptr<CharacterMove> knightMove = knightObj->AddComponent<CharacterMove>();
+
+	std::shared_ptr<Gravity> knightGravity = knightObj->AddComponent<Gravity>();
+	knightGravity->SetGravity(-0.01f);
+
+	std::shared_ptr<SphereCollision> knightCollision = knightObj->AddComponent<SphereCollision>();
+	knightCollision->SetRadiusOffset(20.0f);
+	knightCollision->Start();
+
+	collisionManager->AddCharacterCollision(knightCollision);
 
 	// カメラ
 	std::shared_ptr<GameObject> cameraObj = std::make_shared<GameObject>();
@@ -80,6 +100,10 @@ void DebugScene::Step()
 void DebugScene::Update()
 {
 	SceneBase::Update();
+
+	CollisionManager::GetInstance()->Update();
+
+	SceneBase::LateUpdate();
 }
 
 void DebugScene::Draw()

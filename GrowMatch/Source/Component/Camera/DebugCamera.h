@@ -1,6 +1,7 @@
 #pragma once
 #include "../Component.h"
 #include "DxLib.h"
+#include "CameraParam.h"
 
 class GameObject;
 
@@ -16,8 +17,6 @@ public:
 	void Draw() override;
 
 private:
-	VECTOR m_UpVec;
-	VECTOR m_TargetPos;
-	VECTOR m_TargetRot;
+	CameraParam m_CameraParam;
 };
 

@@ -33,9 +33,12 @@ void SceneBase::Update()
 	}
 }
 
-void SceneBase::RateUpdate()
+void SceneBase::LateUpdate()
 {
-	
+	for (const auto& gameObject : m_GameObjects)
+	{
+		gameObject->ApplyMove();
+	}
 }
 
 void SceneBase::Draw()

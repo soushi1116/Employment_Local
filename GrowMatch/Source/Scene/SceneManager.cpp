@@ -98,7 +98,7 @@ void SceneManager::LoopScene()
 	m_NowScene->Step();
 	m_NowScene->Update();
 	m_NowScene->Draw();
-	m_NowScene->RateUpdate();
+	m_NowScene->LateUpdate();
 }
 
 void SceneManager::FinScene()

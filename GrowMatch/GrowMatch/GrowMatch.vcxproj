@@ -23,7 +23,12 @@
     <ClCompile Include="..\Source\Component\Camera\DebugCamera.cpp" />
     <ClCompile Include="..\Source\Component\Character\CharacterInput\CharacterInput.cpp" />
     <ClCompile Include="..\Source\Component\Character\CharacterMove\CharacterMove.cpp" />
+    <ClCompile Include="..\Source\Component\Collision\CollisionFunction.cpp" />
+    <ClCompile Include="..\Source\Component\Collision\CollisionManager.cpp" />
+    <ClCompile Include="..\Source\Component\Collision\MeshCollision.cpp" />
+    <ClCompile Include="..\Source\Component\Collision\SphereCollision.cpp" />
     <ClCompile Include="..\Source\Component\Component.cpp" />
+    <ClCompile Include="..\Source\Component\Gravity\Gravity.cpp" />
     <ClCompile Include="..\Source\Component\Renderer\ModelRenderer.cpp" />
     <ClCompile Include="..\Source\Component\Renderer\SpriteRenderer.cpp" />
     <ClCompile Include="..\Source\Component\UI\Button.cpp" />
@@ -41,11 +46,17 @@
     <ClCompile Include="..\Source\Scene\Title\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Source\Component\Camera\CameraParam.h" />
     <ClInclude Include="..\Source\Component\Camera\CharacterCamera.h" />
     <ClInclude Include="..\Source\Component\Camera\DebugCamera.h" />
     <ClInclude Include="..\Source\Component\Character\CharacterInput\CharacterInput.h" />
     <ClInclude Include="..\Source\Component\Character\CharacterMove\CharacterMove.h" />
+    <ClInclude Include="..\Source\Component\Collision\CollisionFunction.h" />
+    <ClInclude Include="..\Source\Component\Collision\CollisionManager.h" />
+    <ClInclude Include="..\Source\Component\Collision\MeshCollision.h" />
+    <ClInclude Include="..\Source\Component\Collision\SphereCollision.h" />
     <ClInclude Include="..\Source\Component\Component.h" />
+    <ClInclude Include="..\Source\Component\Gravity\Gravity.h" />
     <ClInclude Include="..\Source\Component\Renderer\ModelRenderer.h" />
     <ClInclude Include="..\Source\Component\Renderer\SpriteRenderer.h" />
     <ClInclude Include="..\Source\Component\UI\Button.h" />
@@ -63,6 +74,7 @@
     <ClInclude Include="..\Source\Scene\SceneManager.h" />
     <ClInclude Include="..\Source\Scene\SceneParameter.h" />
     <ClInclude Include="..\Source\Scene\Title\TitleScene.h" />
+    <ClInclude Include="..\Source\Singleton\Singleton.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

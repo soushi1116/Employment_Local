@@ -2,6 +2,7 @@
 #include "../Component.h"
 #include "DxLib.h"
 #include <memory>
+#include "CameraParam.h"
 
 class GameObject;
 
@@ -19,9 +20,7 @@ public:
 	void SetTargetObj(std::shared_ptr<GameObject> targetObj) { m_TargetObj = targetObj; }
 
 private:
-	VECTOR m_UpVec;
-	VECTOR m_TargetPos;
-	VECTOR m_TargetRot;
+	CameraParam m_CameraParam;
 
 	std::weak_ptr<GameObject> m_TargetObj;
 };
